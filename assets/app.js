@@ -13,6 +13,8 @@ const CONFIG = {
 const C = window.COUNTRIES;
 const I = window.I18N;
 const HTML_KEYS = new Set(["f_privacy"]);
+// Pin-Positionen auf der Team-Landkarte (in % von Breite/Höhe des Bildes)
+const PINS = { se: [58.2, 25.6], pl: [65.8, 56.5], bg: [80.5, 84.2], uk: [30.4, 49.6], us: [4.5, 40.5] };
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const store = {
@@ -80,7 +82,7 @@ function render() {
       case "tel": el.textContent = CONFIG.phone; el.href = "tel:" + tel; break;
       case "telLink": el.href = "tel:" + tel; break;
       case "mailLink": el.href = "mailto:" + CONFIG.email; break;
-      case "langs": el.textContent = `${T.lang_label}: ${C[country].endonyms}`; break;
+      case "langs": el.textContent = `${T.lang_label}: ${C[country].speaks}`; break;
     }
   }
 
@@ -93,11 +95,29 @@ function render() {
     .map((l) => `<button type="button" data-lang="${l}" class="${l === lang ? "on" : ""}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`)
     .join("");
 
-  // Länderkacheln
+  // Team-Landkarte: Pins (Position in % der Karte) + Bögen zum Hauptsitz Berlin
+  const face = (c) => C[c].photo ? `<img src="${C[c].photo}" alt="" width="48" height="48">` : `<span>${initials(C[c].contact)}</span>`;
+  const HQ = [55.7, 56.8];
+  $("#pins").innerHTML = Object.keys(C).map((c) => {
+    const [x, y] = PINS[c];
+    return `<button type="button" class="pin${c === country ? " on" : ""}${c === "us" ? " off" : ""}${x > 70 ? " flip" : ""}" style="left:${x}%;top:${y}%" data-country="${c}" aria-label="${T.names[c]}: ${C[c].contact}">
+      <span class="face">${face(c)}<i>${C[c].flag}</i></span>
+      <span class="lbl"><b>${T.names[c]}${c === "us" ? ` <small>← ${T.map_off}</small>` : ""}</b><span>${C[c].contact}</span></span>
+    </button>`;
+  }).join("");
+  $("#arcs").innerHTML = Object.keys(C).map((c) => {
+    const [x, y] = PINS[c], [hx, hy] = HQ;
+    const X1 = x * 10, Y1 = y * 9.5, X2 = hx * 10, Y2 = hy * 9.5;
+    const d = Math.hypot(X2 - X1, Y2 - Y1);
+    return `<path class="${c === country ? "on" : ""}" d="M${X1},${Y1} Q${(X1 + X2) / 2},${Math.min(Y1, Y2) - d * 0.28} ${X2},${Y2}" vector-effect="non-scaling-stroke"/>`;
+  }).join("");
+
+  // Länderliste neben der Karte
   $("#countries").innerHTML = Object.keys(C).map((c) => `
     <button type="button" class="ctry${c === country ? " on" : ""}" data-country="${c}">
-      <span class="ctry-top"><span class="flag">${C[c].flag}</span>${C[c].photo ? `<img class="mini" src="${C[c].photo}" alt="" width="40" height="40">` : `<span class="mini">${initials(C[c].contact)}</span>`}</span>
-      <span><b>${T.names[c]}</b><br><span class="who">${C[c].contact}</span><br><small>${C[c].endonyms}</small></span>
+      <span class="mini">${face(c)}</span>
+      <span class="txt"><b>${C[c].flag} ${T.names[c]}</b><span class="who">${C[c].contact}</span><small>${C[c].speaks}</small></span>
+      <span class="go">→</span>
     </button>`).join("");
 
   // Formular-Auswahlfelder (Eingaben bleiben beim Sprachwechsel erhalten)
@@ -138,11 +158,9 @@ $("#lang").addEventListener("click", (e) => {
   const b = e.target.closest("[data-lang]");
   if (b) setState(country, b.dataset.lang);
 });
-$("#countries").addEventListener("click", (e) => {
+for (const id of ["#countries", "#pins"]) $(id).addEventListener("click", (e) => {
   const b = e.target.closest("[data-country]");
-  if (!b) return;
-  setState(b.dataset.country, store.get("lang:" + b.dataset.country));
-  document.getElementById("top").scrollIntoView({ behavior: "smooth" });
+  if (b) setState(b.dataset.country, store.get("lang:" + b.dataset.country));
 });
 for (const s of ["#f-origin", "#f-topic", "#f-volume"]) $(s).addEventListener("change", (e) => { e.target.dataset.touched = "1"; });
 
