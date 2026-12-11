@@ -118,7 +118,11 @@ function render() {
       <span class="mini">${face(c)}</span>
       <span class="txt"><b>${C[c].flag} ${T.names[c]}</b><span class="who">${C[c].contact}</span><small>${C[c].speaks}</small></span>
       <span class="go">→</span>
-    </button>`).join("");
+    </button>`).join("") + [["fr", "🇫🇷"], ["no", "🇳🇴"]].map(([c, f]) => `
+    <div class="ctry soon" aria-disabled="true">
+      <span class="mini">${f}</span>
+      <span class="txt"><b>${T.soon_names[c]}</b><small>${T.map_l3}</small></span>
+    </div>`).join("");
 
   // Formular-Auswahlfelder (Eingaben bleiben beim Sprachwechsel erhalten)
   fillSelect($("#f-origin"), [...Object.keys(C).map((c) => [c, T.names[c]]), ["other", T.other_country]], T.choose, country);

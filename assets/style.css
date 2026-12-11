@@ -328,3 +328,24 @@ footer .legal a { display: inline; }
 /* Legende unten im Bild abschneiden: nur der obere Teil (bis 1705 von 1899 px) wird gezeigt */
 .map { aspect-ratio: 2000 / 1705; }
 .map > img { height: 100%; object-fit: cover; object-position: top; }
+
+/* Kartenlegende & Coming soon */
+.legend { position: absolute; left: 3%; bottom: 3%; margin: 0; padding: 12px 14px; list-style: none; background: rgba(255,255,255,.94); border-radius: var(--r-md); box-shadow: var(--shadow-md); display: grid; gap: 7px; font: 600 .78rem/1.2 var(--font-display); color: var(--ink); }
+.legend li { display: flex; align-items: center; gap: 9px; }
+.sw { width: 16px; height: 12px; border-radius: 3px; flex-shrink: 0; font-style: normal; }
+.sw.team { background: #006FB7; }
+.sw.comp { background: #79B5DC; }
+.sw.soon { background: repeating-linear-gradient(-45deg, #96BEE1 0 3px, #DEE9F4 3px 6px); }
+
+.soon-tag { position: absolute; transform: translate(-50%, -50%); background: #fff; color: var(--brand-strong); border: 1.5px dashed var(--blau-3); border-radius: var(--r-pill); padding: 5px 11px; font: 700 .74rem/1 var(--font-display); letter-spacing: .02em; white-space: nowrap; box-shadow: var(--shadow-sm); pointer-events: none; }
+.team .ctry.soon { cursor: default; border-style: dashed; background: var(--surface-alt); color: var(--text-subtle); padding-top: 10px; padding-bottom: 10px; }
+.team .ctry.soon:hover { transform: none; box-shadow: none; border-color: var(--line-strong); }
+.team .ctry.soon .mini { background: none; font-size: 1.6rem; filter: grayscale(.3); }
+.team .ctry.soon b { color: var(--ink-light); }
+.team .ctry.soon small { color: var(--brand); font-weight: 700; }
+@media (max-width: 640px) { .legend { font-size: .62rem; padding: 8px 10px; gap: 5px; } .soon-tag { font-size: .6rem; padding: 3px 7px; } }
+.legend { position: static; display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; padding: 0 4px; background: none; box-shadow: none; font-size: .82rem; color: var(--ink-light); }
+
+@media (max-width: 640px) { .legend { font-size: .74rem; gap: 6px 14px; } }
+
+.sw.star { width: 16px; height: 16px; border-radius: 0; }
