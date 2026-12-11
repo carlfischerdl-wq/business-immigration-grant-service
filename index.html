@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Grant Immigration Service</title>
+  <meta name="description" content="Your contact for German state funding when investing in Germany.">
+  <meta name="theme-color" content="#0E1628">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Raleway:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="header" id="top">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Grant Immigration Service">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0E1628"/><path d="M28.5 15.5A10 10 0 1 0 30 21h-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M24 9.5l6 1-1 6" fill="none" stroke="#79B5DC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><b>Grant Immigration</b><small>Service</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#foerderung" data-i="nav_funding"></a>
+      <a href="#ablauf" data-i="nav_process"></a>
+      <a href="#laender" data-i="nav_countries"></a>
+      <a href="#kontakt" data-i="nav_contact"></a>
+    </nav>
+    <div class="tools">
+      <div class="country">
+        <select id="country" data-i-aria="country_aria"></select>
+      </div>
+      <div class="lang" role="group" data-i-aria="lang_aria" id="lang"></div>
+      <a href="#kontakt" class="btn btn-primary" data-i="cta_call"></a>
+      <button class="burger" id="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="rv">
+        <div class="badge"><span class="flag" data-c="flag"></span><span data-i="hero_badge"></span></div>
+        <h1><span data-i="hero_h1a"></span><em data-i="hero_h1b"></em></h1>
+        <p class="lead" data-i="hero_sub"></p>
+        <div class="actions">
+          <a href="#kontakt" class="btn btn-primary"><span data-i="hero_btn1"></span><span class="arr">→</span></a>
+          <a href="#foerderung" class="btn btn-ghost" data-i="hero_btn2"></a>
+        </div>
+      </div>
+      <aside class="contact-card rv">
+        <div class="top">
+          <div class="avatar" data-c="initials"></div>
+          <div>
+            <div class="k" data-i="card_k"></div>
+            <div class="n" data-c="person"></div>
+          </div>
+        </div>
+        <ul>
+          <li><i>✓</i><span data-c="langs"></span></li>
+          <li><i>✓</i><span data-i="card_l2"></span></li>
+          <li><i>✓</i><span data-i="card_l3"></span></li>
+        </ul>
+        <a href="#kontakt" class="btn btn-primary"><span data-i="card_btn"></span><span class="arr">→</span></a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <div class="wrap">
+    <div class="highlights rv">
+      <div><b data-i="h1_t"></b><p data-i="h1_p"></p></div>
+      <div><b data-i="h2_t"></b><p data-i="h2_p"></p></div>
+      <div><b data-i="h3_t"></b><p data-i="h3_p"></p></div>
+    </div>
+  </div>
+
+  <!-- Förderung -->
+  <section id="foerderung">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="eyebrow" data-i="fund_eye"></div>
+        <h2><span data-i="fund_h2a"></span><em data-i="fund_h2b"></em></h2>
+        <p class="lead" data-i="fund_intro"></p>
+      </div>
+      <div class="grid3">
+        <article class="card rv">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
+          <h3 data-i="f1_t"></h3><p data-i="f1_p"></p><span class="tag" data-i="f1_tag"></span>
+        </article>
+        <article class="card rv">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+          <h3 data-i="f2_t"></h3><p data-i="f2_p"></p><span class="tag" data-i="f2_tag"></span>
+        </article>
+        <article class="card rv">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg></div>
+          <h3 data-i="f3_t"></h3><p data-i="f3_p"></p><span class="tag" data-i="f3_tag"></span>
+        </article>
+        <article class="card rv">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v1M12 16.5v1M17.5 12h-1M7.5 12h-1M15.5 8.5l-.7.7M9.2 14.8l-.7.7M15.5 15.5l-.7-.7M9.2 9.2l-.7-.7"/></svg></div>
+          <h3 data-i="f4_t"></h3><p data-i="f4_p"></p><span class="tag" data-i="f4_tag"></span>
+        </article>
+        <article class="card rv">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg></div>
+          <h3 data-i="f5_t"></h3><p data-i="f5_p"></p><span class="tag" data-i="f5_tag"></span>
+        </article>
+        <article class="card rv">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <h3 data-i="f6_t"></h3><p data-i="f6_p"></p><span class="tag" data-i="f6_tag"></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ablauf -->
+  <section id="ablauf" class="alt">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="eyebrow" data-i="proc_eye"></div>
+        <h2><span data-i="proc_h2a"></span><em data-i="proc_h2b"></em></h2>
+      </div>
+      <div class="steps">
+        <div class="step rv"><div class="num">01</div><div class="eyebrow" data-i="step_1"></div><h3 data-i="s1_t"></h3><p data-i="s1_p"></p><div class="foot" data-i="s1_f"></div></div>
+        <div class="step rv"><div class="num">02</div><div class="eyebrow" data-i="step_2"></div><h3 data-i="s2_t"></h3><p data-i="s2_p"></p><div class="foot" data-i="s2_f"></div></div>
+        <div class="step rv"><div class="num">03</div><div class="eyebrow" data-i="step_3"></div><h3 data-i="s3_t"></h3><p data-i="s3_p"></p><div class="foot" data-i="s3_f"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Länder -->
+  <section id="laender">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="eyebrow" data-i="ctry_eye"></div>
+        <h2><span data-i="ctry_h2a"></span><em data-i="ctry_h2b"></em></h2>
+        <p class="lead" data-i="ctry_intro"></p>
+      </div>
+      <div class="countries rv" id="countries"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="band">
+    <div class="wrap">
+      <div class="rv">
+        <h2><span data-i="band_h2a"></span><em data-i="band_h2b"></em></h2>
+        <p data-i="band_p"></p>
+      </div>
+      <div class="actions rv">
+        <a href="#kontakt" class="btn btn-light"><span data-i="band_btn"></span><span class="arr">→</span></a>
+        <a class="btn btn-outline-light" data-c="tel"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section id="kontakt" class="alt">
+    <div class="wrap contact-grid">
+      <div class="rv">
+        <div class="eyebrow" data-i="nav_contact"></div>
+        <h2><span data-i="con_h2a"></span><em data-i="con_h2b"></em></h2>
+        <p class="lead" data-i="con_intro"></p>
+        <div class="ways">
+          <a class="way" data-c="telLink">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></div>
+            <div><small data-i="way_call"></small><b data-c="phone"></b></div>
+          </a>
+          <a class="way" data-c="mailLink">
+            <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+            <div><small data-i="way_mail"></small><b data-c="email"></b></div>
+          </a>
+          <div class="way">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+            <div><small data-i="way_visit"></small><b data-c="address"></b></div>
+          </div>
+        </div>
+      </div>
+
+      <form class="form rv" id="form" novalidate>
+        <div id="formBody">
+          <h3 data-i="form_h"></h3>
+          <div class="row2">
+            <div class="field"><label for="f-first"><span data-i="f_first"></span> <span class="req">*</span></label><input id="f-first" name="firstName" autocomplete="given-name" required></div>
+            <div class="field"><label for="f-last"><span data-i="f_last"></span> <span class="req">*</span></label><input id="f-last" name="lastName" autocomplete="family-name" required></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="f-email"><span data-i="f_email"></span> <span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="f-phone" data-i="f_phone"></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="f-company" data-i="f_company"></label><input id="f-company" name="company" autocomplete="organization"></div>
+            <div class="field"><label for="f-origin" data-i="f_origin"></label><select id="f-origin" name="country"></select></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="f-topic" data-i="f_topic"></label><select id="f-topic" name="topic"></select></div>
+            <div class="field"><label for="f-volume" data-i="f_volume"></label><select id="f-volume" name="volume"></select></div>
+          </div>
+          <div class="field"><label for="f-msg"><span data-i="f_msg"></span> <span class="req">*</span></label><textarea id="f-msg" name="message" required></textarea></div>
+          <label class="check" id="privacyRow"><input type="checkbox" id="f-privacy" name="privacy" required><span data-i="f_privacy"></span></label>
+          <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="msg-err" id="formErr" hidden></p>
+          <button class="btn btn-primary" type="submit"><span data-i="f_submit"></span><span class="arr">→</span></button>
+          <p class="note" data-i="f_note"></p>
+        </div>
+        <div class="done" id="formDone" hidden>
+          <div class="ok">✓</div>
+          <h3 data-i="ok_h"></h3>
+          <p data-i="ok_t"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a href="#top" class="logo">
+          <svg viewBox="0 0 40 40" aria-hidden="true" width="38" height="38"><rect width="40" height="40" rx="11" fill="#1A2540"/><path d="M28.5 15.5A10 10 0 1 0 30 21h-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M24 9.5l6 1-1 6" fill="none" stroke="#79B5DC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><b>Grant Immigration</b><small>Service</small></span>
+        </a>
+        <p class="tagline" data-i="foot_tag"></p>
+      </div>
+      <div>
+        <h4 data-i="foot_nav"></h4>
+        <a href="#foerderung" data-i="nav_funding"></a>
+        <a href="#ablauf" data-i="nav_process"></a>
+        <a href="#laender" data-i="nav_countries"></a>
+        <a href="#kontakt" data-i="nav_contact"></a>
+      </div>
+      <div>
+        <h4 data-i="nav_contact"></h4>
+        <a data-c="telLink"><span data-c="phone"></span></a>
+        <a data-c="mailLink"><span data-c="email"></span></a>
+        <span data-c="address"></span>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="year"></span> Grant Immigration Service</span>
+      <div><a href="#" data-i="imprint"></a><a href="#" data-i="privacy"></a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
