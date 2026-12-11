@@ -23,13 +23,13 @@ window.COUNTRY_COPY = {
       hero_h1a: "Svensk innovation.",
       hero_h1b: "Finansierad i Tyskland.",
       hero_sub: "Tyskland är Sveriges största handelspartner – och Europas största marknad för den teknik- och industrikompetens som svenska företag är kända för. För forskning och utveckling finns bland annat ett skatteavdrag för FoU (Forschungszulage) och federala innovationsprogram, för nya etableringar dessutom investeringsbidrag.",
-      greet: "Hej! Svenska företag är vana vid snabba, digitala myndigheter. I Tyskland kräver stöd mer formalia – och framför allt rätt timing: ansökan ska vara inne innan projektet startar. Det är precis det jag tar hand om. Vi kan prata engelska eller tyska, vilket du föredrar.",
+      greet: "Hej! Svenska företag är vana vid snabba, digitala myndigheter. I Tyskland kräver stöd mer formalia – och framför allt rätt timing: ansökan ska vara inne innan projektet startar. Det är precis det jag tar hand om – på svenska med dig och på tyska med myndigheterna.",
     },
     en: {
       hero_h1a: "Swedish innovation.",
       hero_h1b: "Funded in Germany.",
       hero_sub: "Germany is Sweden's largest trading partner – and Europe's biggest market for the engineering and technology expertise Swedish companies are known for. For R&D, Germany offers a research tax allowance (Forschungszulage) and federal innovation programmes; new sites can add investment grants.",
-      greet: "Hello! Swedish companies are used to fast, digital authorities. In Germany, funding takes more paperwork – and above all the right timing: the application must be in before the project starts. That's exactly what I take care of. We can talk in English or German, whichever you prefer.",
+      greet: "Hello! Swedish companies are used to fast, digital authorities. In Germany, funding takes more paperwork – and above all the right timing: the application must be in before the project starts. That's exactly what I take care of – in Swedish with you and in German with the authorities.",
     },
   },
   // Bulgarien: EU-Fonds-Erfahrung, in Deutschland andere Logik

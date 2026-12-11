@@ -325,3 +325,6 @@ footer .legal a { display: inline; }
 @media (prefers-reduced-motion: reduce) { .arcs path, .hq::before { animation: none; } }
 .pin.flip .lbl { left: auto; right: calc(100% + 10px); transform: translate(6px, -50%); }
 .pin.flip:hover .lbl, .pin.flip.on .lbl { transform: translate(0, -50%); }
+/* Legende unten im Bild abschneiden: nur der obere Teil (bis 1705 von 1899 px) wird gezeigt */
+.map { aspect-ratio: 2000 / 1705; }
+.map > img { height: 100%; object-fit: cover; object-position: top; }

@@ -14,7 +14,7 @@ const C = window.COUNTRIES;
 const I = window.I18N;
 const HTML_KEYS = new Set(["f_privacy"]);
 // Pin-Positionen auf der Team-Landkarte (in % von Breite/Höhe des Bildes)
-const PINS = { se: [58.2, 25.6], pl: [65.8, 56.5], bg: [80.5, 84.2], uk: [30.4, 49.6], us: [4.5, 40.5] };
+const PINS = { se: [58.2, 28.5], pl: [65.8, 62.9], bg: [80.5, 93.2], uk: [30.4, 55.2], us: [4.5, 45.1] };
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const store = {
@@ -97,7 +97,7 @@ function render() {
 
   // Team-Landkarte: Pins (Position in % der Karte) + Bögen zum Hauptsitz Berlin
   const face = (c) => C[c].photo ? `<img src="${C[c].photo}" alt="" width="48" height="48">` : `<span>${initials(C[c].contact)}</span>`;
-  const HQ = [55.7, 56.8];
+  const HQ = [55.7, 63.2];
   $("#pins").innerHTML = Object.keys(C).map((c) => {
     const [x, y] = PINS[c];
     return `<button type="button" class="pin${c === country ? " on" : ""}${c === "us" ? " off" : ""}${x > 70 ? " flip" : ""}" style="left:${x}%;top:${y}%" data-country="${c}" aria-label="${T.names[c]}: ${C[c].contact}">
@@ -107,7 +107,7 @@ function render() {
   }).join("");
   $("#arcs").innerHTML = Object.keys(C).map((c) => {
     const [x, y] = PINS[c], [hx, hy] = HQ;
-    const X1 = x * 10, Y1 = y * 9.5, X2 = hx * 10, Y2 = hy * 9.5;
+    const X1 = x * 10, Y1 = y * 8.525, X2 = hx * 10, Y2 = hy * 8.525;
     const d = Math.hypot(X2 - X1, Y2 - Y1);
     return `<path class="${c === country ? "on" : ""}" d="M${X1},${Y1} Q${(X1 + X2) / 2},${Math.min(Y1, Y2) - d * 0.28} ${X2},${Y2}" vector-effect="non-scaling-stroke"/>`;
   }).join("");
