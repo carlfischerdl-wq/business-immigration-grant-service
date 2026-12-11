@@ -49,7 +49,8 @@ function setState(c, l) {
 
 // ---------- Rendern ----------
 function render() {
-  const T = I[lang];
+  // Länderspezifische Texte (countries.js) überschreiben die allgemeinen
+  const T = { ...I[lang], ...((window.COUNTRY_COPY[country] || {})[lang] || {}) };
   document.documentElement.lang = lang;
 
   for (const el of $$("[data-i]")) {
@@ -104,8 +105,21 @@ function render() {
   fillSelect($("#f-topic"), T.topics.map((t, i) => ["t" + i, t]), T.choose);
   fillSelect($("#f-volume"), T.volumes.map((t, i) => ["v" + i, t]), T.choose);
 
+  // Erfolgsgeschichten (nur sichtbar, wenn es welche gibt)
+  const stories = (window.STORIES[country] || []).filter((st) => st[lang]);
+  $("#erfolge").hidden = !stories.length;
+  $("#stories").innerHTML = stories.map((st) => `
+    <article class="card story">
+      ${st.figure ? `<div class="fig">${esc(st.figure)}</div>` : ""}
+      <h3>${esc(st[lang].title)}</h3>
+      <p>${esc(st[lang].text)}</p>
+      <div class="tag">${esc(st.company || "")}</div>
+    </article>`).join("");
+
   $("#formErr").hidden = true;
 }
+
+const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 
 // Initialen ohne Titel, z. B. "Dr. Pablo Berger" → "PB"
 function initials(name) {

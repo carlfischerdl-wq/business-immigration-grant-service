@@ -80,6 +80,19 @@
     </div>
   </div>
 
+  <!-- Persönliche Begrüßung -->
+  <section class="greet-sec">
+    <div class="wrap">
+      <figure class="greet rv">
+        <div class="avatar" data-c="initials"></div>
+        <div>
+          <blockquote data-i="greet"></blockquote>
+          <figcaption><b data-c="person"></b><span data-i="card_k"></span></figcaption>
+        </div>
+      </figure>
+    </div>
+  </section>
+
   <!-- Was ist der GIS? -->
   <section id="gis" class="alt">
     <div class="wrap gis-grid">
@@ -164,6 +177,17 @@
         <p class="lead" data-i="ctry_intro"></p>
       </div>
       <div class="countries rv" id="countries"></div>
+    </div>
+  </section>
+
+  <!-- Erfolgsgeschichten (erscheint erst, wenn welche eingetragen sind) -->
+  <section id="erfolge" hidden>
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="eyebrow" data-i="stories_eye"></div>
+        <h2><span data-i="stories_h2a"></span><em data-i="stories_h2b"></em></h2>
+      </div>
+      <div class="grid3" id="stories"></div>
     </div>
   </section>
 
@@ -277,6 +301,7 @@
 </footer>
 
 <script src="assets/i18n.js"></script>
+<script src="assets/countries.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -68,6 +68,8 @@ window.I18N = {
     path2_p: "You want to move your company to Germany – entirely or in part.",
     path_note: "We show you which funding is possible – and secure it for you.",
     forc: { pl: "for Poland", se: "for Sweden", bg: "for Bulgaria", us: "for the USA", uk: "for the UK" },
+    stories_eye: "Success stories", stories_h2a: "Success stories", stories_h2b: "{from}",
+    greet: "",
     foot_nav: "Navigation", imprint: "Imprint", privacy: "Privacy",
   },
 
@@ -129,6 +131,8 @@ window.I18N = {
     path2_p: "Sie wollen Ihr Unternehmen ganz oder teilweise nach Deutschland verlagern.",
     path_note: "Wir zeigen Ihnen, welche Förderung möglich ist – und holen sie für Sie.",
     forc: { pl: "für Polen", se: "für Schweden", bg: "für Bulgarien", us: "für die USA", uk: "für Großbritannien" },
+    stories_eye: "Erfolgsgeschichten", stories_h2a: "Erfolgsgeschichten", stories_h2b: "{from}",
+    greet: "",
     foot_nav: "Navigation", imprint: "Impressum", privacy: "Datenschutz",
   },
 
@@ -190,6 +194,8 @@ window.I18N = {
     path2_p: "Chcą Państwo przenieść firmę do Niemiec – w całości lub częściowo.",
     path_note: "Pokażemy, jakie wsparcie jest możliwe – i pozyskamy je dla Państwa.",
     forc: { pl: "dla Polski", se: "dla Szwecji", bg: "dla Bułgarii", us: "dla USA", uk: "dla Wielkiej Brytanii" },
+    stories_eye: "Historie sukcesu", stories_h2a: "Historie sukcesu", stories_h2b: "{from}",
+    greet: "",
     foot_nav: "Nawigacja", imprint: "Nota prawna", privacy: "Prywatność",
   },
 
@@ -251,6 +257,8 @@ window.I18N = {
     path2_p: "Du vill flytta ditt företag till Tyskland – helt eller delvis.",
     path_note: "Vi visar vilket stöd som är möjligt – och säkrar det åt dig.",
     forc: { pl: "för Polen", se: "för Sverige", bg: "för Bulgarien", us: "för USA", uk: "för Storbritannien" },
+    stories_eye: "Framgångshistorier", stories_h2a: "Framgångshistorier", stories_h2b: "{from}",
+    greet: "",
     foot_nav: "Navigering", imprint: "Juridisk information", privacy: "Integritet",
   },
 
@@ -312,6 +320,8 @@ window.I18N = {
     path2_p: "Искате да преместите фирмата си в Германия – изцяло или частично.",
     path_note: "Показваме Ви какво финансиране е възможно – и го осигуряваме за Вас.",
     forc: { pl: "за Полша", se: "за Швеция", bg: "за България", us: "за САЩ", uk: "за Обединеното кралство" },
+    stories_eye: "Истории на успеха", stories_h2a: "Истории на успеха", stories_h2b: "{from}",
+    greet: "",
     foot_nav: "Навигация", imprint: "Правна информация", privacy: "Поверителност",
   },
 };

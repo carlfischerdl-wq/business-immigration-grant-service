@@ -261,3 +261,22 @@ footer .legal a { display: inline; }
 .contact-card .avatar { width: 76px; height: 76px; }
 .ctry-top { display: flex; justify-content: space-between; align-items: center; }
 .ctry .mini { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: center 25%; display: grid; place-items: center; background: linear-gradient(135deg, var(--blau-2), var(--blau-5)); color: #fff; font: 800 .8rem/1 var(--font-display); }
+
+/* Persönliche Begrüßung */
+.greet-sec { padding: 72px 0 8px; }
+.greet { margin: 0 auto; max-width: 880px; display: flex; gap: 32px; align-items: center; }
+.greet .avatar { width: 112px; height: 112px; font-size: 2rem; flex-shrink: 0; }
+.greet blockquote { margin: 0; font: 500 1.35rem/1.5 var(--font-display); font-style: italic; color: var(--ink); position: relative; }
+.greet blockquote::before { content: "“"; position: absolute; left: -.55em; top: -.25em; font-size: 3rem; color: var(--blau-3); font-style: normal; }
+.greet figcaption { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.greet figcaption b { font: 700 1rem/1.3 var(--font-display); }
+.greet figcaption span { font-size: .9rem; color: var(--text-subtle); }
+
+/* Erfolgsgeschichten */
+.story .fig { font: 800 2.2rem/1 var(--font-display); color: var(--brand); margin-bottom: 16px; }
+@media (max-width: 640px) {
+  .greet { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .greet .avatar { width: 88px; height: 88px; }
+  .greet blockquote { font-size: 1.15rem; }
+  .greet blockquote::before { display: none; }
+}
