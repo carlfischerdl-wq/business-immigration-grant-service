@@ -199,7 +199,7 @@ footer .legal a { display: inline; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 
 /* Responsive */
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
   .nav { display: none; }
   .tools { margin-left: auto; }
   .burger { display: block; }
@@ -349,3 +349,26 @@ footer .legal a { display: inline; }
 @media (max-width: 640px) { .legend { font-size: .74rem; gap: 6px 14px; } }
 
 .sw.star { width: 16px; height: 16px; border-radius: 0; }
+
+/* Logo (Balken + kursive Wortmarke, angelehnt an innolabor) */
+.logo { gap: 11px; }
+.logo .mark { width: 42px; height: 38px; flex-shrink: 0; }
+.logo .wm { display: flex; flex-direction: column; }
+.logo .wm b { font: italic 800 .86rem/1.08 var(--font-display); text-transform: uppercase; letter-spacing: .01em; color: inherit; }
+.logo .wm .l2 { padding-left: 2.4em; color: var(--brand); }
+footer .logo .wm .l2 { color: var(--blau-3); }
+@media (max-width: 640px) { .logo .mark { width: 34px; height: 31px; } .logo .wm b { font-size: .74rem; } }
+.nav a { white-space: nowrap; }
+.logo .wm .abbr { display: none; }
+@media (max-width: 640px) {
+  .logo .wm b { display: none; }
+  .logo .wm .abbr { display: block; font-size: 1.05rem; padding: 0; color: var(--ink); }
+  footer .logo .wm b { display: block; }
+  footer .logo .wm .abbr { display: none; }
+}
+@media (max-width: 640px) {
+  .tools { gap: 6px; }
+  .country select { max-width: 112px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+  .logo .mark { width: 30px; height: 28px; }
+  .logo .wm .abbr { font-size: .98rem; }
+}

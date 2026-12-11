@@ -1,4 +1,4 @@
-# Grant Immigration Service
+# Business Immigration Grant Service
 
 Website für ausländische Investoren (Polen, Schweden, Bulgarien, USA, Großbritannien):
 ein Ansprechpartner für staatliche Förderung in Deutschland.
