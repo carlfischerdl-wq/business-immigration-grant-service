@@ -2,9 +2,9 @@
 // Einstellungen – hier echte Daten eintragen
 // ============================================================
 const CONFIG = {
-  phone: "+49 30 000 000 00",          // TODO: echte Telefonnummer
-  email: "info@example.com",           // TODO: echte E-Mail-Adresse
-  address: "Musterstraße 1 · 10115 Berlin", // TODO: echte Adresse
+  phone: "+49 (0)30 311 69 06 60",
+  email: "info@innolabor.de",
+  address: "Thaerstraße 27a · 10249 Berlin",
   // Formular-Ziel (z. B. Formspree: "https://formspree.io/f/xxxxxxx").
   // Leer = Formular öffnet das E-Mail-Programm mit der fertigen Nachricht.
   formEndpoint: "",
@@ -63,7 +63,7 @@ function render() {
   for (const el of $$("[data-i-aria]")) el.setAttribute("aria-label", T[el.dataset.iAria]);
 
   // Länderabhängige Inhalte
-  const tel = CONFIG.phone.replace(/[^\d+]/g, "");
+  const tel = CONFIG.phone.replace("(0)", "").replace(/[^\d+]/g, "");
   for (const el of $$("[data-c]")) {
     switch (el.dataset.c) {
       case "flag": el.textContent = C[country].flag; break;
