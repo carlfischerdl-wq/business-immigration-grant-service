@@ -50,14 +50,13 @@ function setState(c, l) {
 // ---------- Rendern ----------
 function render() {
   const T = I[lang];
-  const ctry = { code: country, name: T.names[country] };
   document.documentElement.lang = lang;
 
   for (const el of $$("[data-i]")) {
     const k = el.dataset.i;
     let v = T[k];
     if (v == null) continue;
-    v = String(v).replace("{from}", T.from[country]);
+    v = String(v).replace("{from}", T.from[country]).replace("{for}", T.forc[country]);
     if (HTML_KEYS.has(k)) el.innerHTML = v; else el.textContent = v;
   }
   for (const el of $$("[data-i-aria]")) el.setAttribute("aria-label", T[el.dataset.iAria]);
@@ -67,8 +66,8 @@ function render() {
   for (const el of $$("[data-c]")) {
     switch (el.dataset.c) {
       case "flag": el.textContent = C[country].flag; break;
-      case "initials": el.textContent = country.toUpperCase(); break;
-      case "person": el.textContent = T.person(ctry); break;
+      case "initials": el.textContent = initials(C[country].contact); break;
+      case "person": el.textContent = C[country].contact; break;
       case "phone": el.textContent = CONFIG.phone; break;
       case "email": el.textContent = CONFIG.email; break;
       case "address": el.textContent = CONFIG.address; break;
@@ -92,7 +91,7 @@ function render() {
   $("#countries").innerHTML = Object.keys(C).map((c) => `
     <button type="button" class="ctry${c === country ? " on" : ""}" data-country="${c}">
       <span class="flag">${C[c].flag}</span>
-      <span><b>${T.names[c]}</b><br><small>${C[c].endonyms}</small></span>
+      <span><b>${T.names[c]}</b><br><span class="who">${C[c].contact}</span><br><small>${C[c].endonyms}</small></span>
     </button>`).join("");
 
   // Formular-Auswahlfelder (Eingaben bleiben beim Sprachwechsel erhalten)
@@ -101,6 +100,11 @@ function render() {
   fillSelect($("#f-volume"), T.volumes.map((t, i) => ["v" + i, t]), T.choose);
 
   $("#formErr").hidden = true;
+}
+
+// Initialen ohne Titel, z. B. "Dr. Pablo Berger" → "PB"
+function initials(name) {
+  return name.split(/\s+/).filter((w) => !w.endsWith(".")).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 }
 
 function fillSelect(sel, opts, placeholder, fallback) {
