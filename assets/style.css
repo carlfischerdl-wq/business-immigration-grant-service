@@ -253,3 +253,11 @@ footer .legal a { display: inline; }
 .ctry .who { font-size: .88rem; color: var(--ink-light); font-weight: 600; }
 @media (max-width: 900px) { .gis-grid { grid-template-columns: 1fr; gap: 40px; } }
 @media (max-width: 640px) { .path { padding: 20px; } }
+
+/* Porträtfotos */
+.avatar { overflow: hidden; }
+.avatar.has-photo { background: var(--blau-1); box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--line); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.contact-card .avatar { width: 76px; height: 76px; }
+.ctry-top { display: flex; justify-content: space-between; align-items: center; }
+.ctry .mini { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: center 25%; display: grid; place-items: center; background: linear-gradient(135deg, var(--blau-2), var(--blau-5)); color: #fff; font: 800 .8rem/1 var(--font-display); }

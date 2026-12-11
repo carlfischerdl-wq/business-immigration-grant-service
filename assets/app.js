@@ -66,7 +66,12 @@ function render() {
   for (const el of $$("[data-c]")) {
     switch (el.dataset.c) {
       case "flag": el.textContent = C[country].flag; break;
-      case "initials": el.textContent = initials(C[country].contact); break;
+      case "initials": {
+        const ph = C[country].photo;
+        el.classList.toggle("has-photo", !!ph);
+        el.innerHTML = ph ? `<img src="${ph}" alt="${C[country].contact}" width="128" height="128">` : initials(C[country].contact);
+        break;
+      }
       case "person": el.textContent = C[country].contact; break;
       case "phone": el.textContent = CONFIG.phone; break;
       case "email": el.textContent = CONFIG.email; break;
@@ -90,7 +95,7 @@ function render() {
   // Länderkacheln
   $("#countries").innerHTML = Object.keys(C).map((c) => `
     <button type="button" class="ctry${c === country ? " on" : ""}" data-country="${c}">
-      <span class="flag">${C[c].flag}</span>
+      <span class="ctry-top"><span class="flag">${C[c].flag}</span>${C[c].photo ? `<img class="mini" src="${C[c].photo}" alt="" width="40" height="40">` : `<span class="mini">${initials(C[c].contact)}</span>`}</span>
       <span><b>${T.names[c]}</b><br><span class="who">${C[c].contact}</span><br><small>${C[c].endonyms}</small></span>
     </button>`).join("");
 

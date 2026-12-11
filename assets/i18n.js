@@ -3,10 +3,10 @@
 
 window.COUNTRIES = {
   pl: { flag: "🇵🇱", contact: "Natasza Kopka", langs: ["pl", "en"], endonyms: "Polski · English" },
-  se: { flag: "🇸🇪", contact: "Atanas Pavlov", langs: ["sv", "en"], endonyms: "Svenska · English" },
-  bg: { flag: "🇧🇬", contact: "Atanas Pavlov", langs: ["bg", "en"], endonyms: "Български · English" },
-  us: { flag: "🇺🇸", contact: "Dr. Pablo Berger", langs: ["en", "de"], endonyms: "English · Deutsch" },
-  uk: { flag: "🇬🇧", contact: "Dr. Pablo Berger", langs: ["en", "de"], endonyms: "English · Deutsch" },
+  se: { flag: "🇸🇪", contact: "Atanas Pavlov", photo: "assets/team/atanas-pavlov.jpg", langs: ["sv", "en"], endonyms: "Svenska · English" },
+  bg: { flag: "🇧🇬", contact: "Atanas Pavlov", photo: "assets/team/atanas-pavlov.jpg", langs: ["bg", "en"], endonyms: "Български · English" },
+  us: { flag: "🇺🇸", contact: "Dr. Pablo Berger", photo: "assets/team/pablo-berger.jpg", langs: ["en", "de"], endonyms: "English · Deutsch" },
+  uk: { flag: "🇬🇧", contact: "Dr. Pablo Berger", photo: "assets/team/pablo-berger.jpg", langs: ["en", "de"], endonyms: "English · Deutsch" },
 };
 
 window.I18N = {
