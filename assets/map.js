@@ -184,6 +184,7 @@
       arcs = el.querySelector("#arcs");
       marks = el.querySelector("#marks");
       el.classList.toggle("touch", touchOnly);
+      if (touchOnly) el.querySelector(".hint").dataset.i = "map_hint_touch";
       loadLand().catch(() => {});
       // Start: Europa (sobald die Karte eine Größe hat)
       new ResizeObserver(() => {

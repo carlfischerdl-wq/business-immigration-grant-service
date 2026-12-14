@@ -169,9 +169,17 @@ burger.addEventListener("click", () => {
 });
 $$("#nav a").forEach((a) => a.addEventListener("click", () => { $("#nav").classList.remove("open"); burger.setAttribute("aria-expanded", false); }));
 
-const setHeader = () => $(".header").classList.toggle("scrolled", scrollY > 8);
-addEventListener("scroll", setHeader, { passive: true });
+// Kopfzeile: Logo schrumpft stufenlos mit dem Scrollweg (0–140 px)
+const header = $(".header");
+let headerTick = 0;
+const setHeader = () => {
+  headerTick = 0;
+  header.style.setProperty("--p", Math.min(1, Math.max(0, scrollY / 140)).toFixed(3));
+  header.classList.toggle("scrolled", scrollY > 8);
+};
+addEventListener("scroll", () => { if (!headerTick) headerTick = requestAnimationFrame(setHeader); }, { passive: true });
 addEventListener("load", setHeader);
+addEventListener("resize", setHeader);
 setHeader();
 
 // Sanftes Einblenden beim Scrollen

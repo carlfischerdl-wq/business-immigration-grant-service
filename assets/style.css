@@ -421,8 +421,8 @@ footer .logo .wm .l2 { color: var(--blau-3); }
 .map .zoom button.on { background: var(--brand); color: #fff; }
 
 .map .hint { position: absolute; left: 14px; bottom: 12px; z-index: 5; font: 600 .74rem/1 var(--font-display); color: var(--ink-light); background: rgba(255,255,255,.9); padding: 7px 11px; border-radius: var(--r-pill); box-shadow: var(--shadow-sm); pointer-events: none; }
-.map.touch .hint { display: none; }
-@media (max-width: 640px) { .map .hint { display: none; } }
+
+@media (max-width: 640px) { .map .hint { left: 8px; bottom: 8px; font-size: .64rem; padding: 5px 8px; } }
 
 /* Ansprechpartner unter der Karte */
 .team .countries { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
@@ -451,21 +451,15 @@ footer .logo .wm .l2 { color: var(--blau-3); }
 footer .logo svg.lg { height: 110px; }
 footer .logo svg.lg text.l2 { fill: var(--blau-3); }
 @media (max-width: 640px) { .logo svg.lg { height: 54px; } }
-/* Großes Logo ganz oben, beim Scrollen schrumpft die Kopfzeile weich zurück.
-   Die Kopfzeile belegt immer gleich viel Platz (negativer Rand), damit nichts springt. */
-.header { margin-bottom: -36px; transition: margin-bottom .35s var(--ease), border-color .25s; }
-.header .wrap { height: 112px; transition: height .35s var(--ease); }
-.logo svg.lg { height: 102px; transition: height .35s var(--ease); }
-.header.scrolled { margin-bottom: 0; }
-.header.scrolled .wrap { height: 76px; }
-.header.scrolled .logo svg.lg { height: 66px; }
+/* Großes Logo ganz oben; über die ersten ~140 px Scrollweg wird es stufenlos kleiner.
+   --p (0 = ganz oben, 1 = geschrumpft) setzt app.js. Höhe + negativer Rand bleiben
+   in Summe gleich, damit der Inhalt darunter nicht springt. */
+.header { --p: 0; margin-bottom: calc(-36px * (1 - var(--p))); }
+.header .wrap { height: calc(112px - 36px * var(--p)); }
+.header .logo svg.lg { height: calc(102px - 36px * var(--p)); }
 footer .logo svg.lg { height: 140px; }
 @media (max-width: 640px) {
-  .header { margin-bottom: -24px; }
-  .header .wrap { height: 90px; }
-  .logo svg.lg { height: 80px; }
-  .header.scrolled { margin-bottom: 0; }
-  .header.scrolled .wrap { height: 66px; }
-  .header.scrolled .logo svg.lg { height: 54px; }
+  .header { margin-bottom: calc(-24px * (1 - var(--p))); }
+  .header .wrap { height: calc(90px - 24px * var(--p)); }
+  .header .logo svg.lg { height: calc(80px - 26px * var(--p)); }
 }
-@media (prefers-reduced-motion: reduce) { .header, .header .wrap, .logo svg.lg { transition: none; } }
