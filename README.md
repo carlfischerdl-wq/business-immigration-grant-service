@@ -18,7 +18,9 @@ ein Ansprechpartner für staatliche Förderung in Deutschland.
 `index.html` im Browser öffnen.
 
 ## Team-Karte
-- Startansicht ist die Europakarte (`assets/team/team-map.png`). Über „Welt“, den Button „Weitere Länder“ oder Herauszoomen
-  (Trackpad/Zwei Finger) wechselt sie zur Weltkarte (`assets/team/world-map.svg`).
-- Die Weltkarte ist aus Natural-Earth-Daten (gemeinfrei) erzeugt; Pin-Positionen stehen oben in `assets/app.js`
-  (`PINS`, `WORLD_PINS`, `WORLD_DOTS`).
+- Eine zoombare Weltkarte (`assets/map.js`, Karte `assets/team/world-map.svg`), Start auf Europa.
+- Computer: Mausrad zoomt stufenlos zur Mausposition, Ziehen verschiebt. Ganz heraus- bzw. hineingezoomt
+  scrollt die Seite normal weiter. Handy: Umschalter Europa/Welt (oder Zwei-Finger-Geste).
+- Orte der Pins stehen als Längen-/Breitengrad oben in `assets/map.js` (`SPOTS`).
+- Die Weltkarte ist aus Natural-Earth-Daten (gemeinfrei, Maßstab 1:50 Mio.) erzeugt. `assets/team/team-map.png`
+  (alte Europakarte) wird nicht mehr verwendet.

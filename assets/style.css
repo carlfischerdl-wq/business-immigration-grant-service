@@ -386,53 +386,66 @@ footer .logo .wm .l2 { color: var(--blau-3); }
 .logo .wm .l2 { display: block; padding-left: 2.4em; color: var(--brand); }
 @media (max-width: 640px) { .logo .wm { font-size: .6rem; } .logo .wm .l2 { padding-left: 1.6em; } }
 
-/* ---------- Team-Karte: Europa (Start) ↔ Weltkarte ---------- */
-/* Die Kartenhöhe passt sich der Ansicht an: Europa 2000:1705, Welt 1012:451 */
-.map { aspect-ratio: auto; height: 0; padding-top: 85.25%; transition: padding-top .8s var(--ease); }
-.map[data-view="world"] { padding-top: 44.57%; }
-.map .view { position: absolute; left: 0; top: 0; width: 100%; transition: opacity .6s ease, transform .9s var(--ease); }
-.map .view.eu { aspect-ratio: 2000 / 1705; transform-origin: 55.7% 63.2%; }
-.map .view.world { aspect-ratio: 1012 / 451; transform-origin: 53% 14.9%; }
-.map .view > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-/* Zoom: Berlin bleibt beim Wechsel an derselben Stelle */
-.map[data-view="eu"] .view.world { opacity: 0; transform: translate(2.7%, 106%) scale(8); pointer-events: none; }
-.map[data-view="world"] .view.eu { opacity: 0; transform: translate(-2.7%, -55.4%) scale(.125); pointer-events: none; }
+/* ---------- Team-Karte: zoombare Weltkarte (assets/map.js) ---------- */
+/* Karte über die volle Breite, Ansprechpartner als Kacheln darunter */
+.team { display: block; }
+.map { aspect-ratio: 2.15 / 1; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.map.dragging { cursor: grabbing; }
+.map.touch { cursor: default; }
+.map svg.land, .map svg.arcs { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.map svg.land { opacity: 0; transition: opacity .6s ease; }
+.map.ready svg.land { opacity: 1; }
+.map .arcs path { animation: dash 1.6s linear infinite; }
+#marks { position: absolute; inset: 0; pointer-events: none; }
+#marks > * { pointer-events: auto; }
 
-.zoom { position: absolute; top: 12px; right: 12px; z-index: 3; display: flex; gap: 2px; padding: 3px; background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: var(--r-pill); box-shadow: var(--shadow-sm); }
-.zoom button { border: 0; background: none; font: 700 .76rem/1 var(--font-display); color: var(--ink-light); padding: 7px 12px; border-radius: var(--r-pill); cursor: pointer; }
-.zoom button.on { background: var(--brand); color: #fff; }
+/* Hauptsitz Berlin */
+.map .hq { width: 46px; z-index: 2; }
+.map .hq::after { content: "★"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); color: #F2A71B; font-size: 15px; line-height: 1; text-shadow: 0 0 3px #fff; }
+.map .hq span { margin-top: 2px; }
+.map:not(.detail) .hq { width: 26px; }
+.map:not(.detail) .hq span { transform: translateX(-88%); margin-top: 6px; }
 
-.more { position: absolute; left: 2.5%; top: 36.5%; transform: translateY(-50%); z-index: 2; display: flex; align-items: center; gap: 7px; background: #fff; color: var(--brand-strong); border: 1.5px dashed var(--blau-3); border-radius: var(--r-pill); padding: 6px 12px 6px 10px; font: 700 .74rem/1 var(--font-display); box-shadow: var(--shadow-md); cursor: zoom-out; transition: transform .25s var(--ease), border-color .25s; }
-.more:hover { transform: translate(-3px, -50%); border-color: var(--brand); }
-.more .arr { font-size: .9rem; }
-.more .flags { font-size: .95rem; letter-spacing: 1px; }
+/* Pins: Europa aus der Ferne nur als Punkte */
+.map .pin { z-index: 3; }
+.map:not(.detail) .pin.eu .face { width: 12px; height: 12px; box-shadow: 0 0 0 2px #fff, var(--shadow-sm); background: var(--brand); }
+.map:not(.detail) .pin.eu .face > *, .map:not(.detail) .pin.eu .face i { display: none; }
+.map:not(.detail) .pin.eu.on .face { background: #F2A71B; transform: none; }
+.map:not(.detail) .pin.eu .lbl { display: none; }
+.map:not(.close) .soon-tag { opacity: 0; pointer-events: none; }
+.map .soon-tag { transition: opacity .3s; z-index: 1; }
 
-.eu-zone { position: absolute; left: 46.5%; top: 1%; width: 13%; height: 25%; border: 0; background: none; border-radius: 14px; cursor: zoom-in; z-index: 1; }
-.eu-zone:hover, .eu-zone:focus-visible { outline: 2px dashed var(--brand); outline-offset: 2px; background: rgba(0,111,183,.06); }
-.hq.small { width: 3.4%; }
-.dot { position: absolute; transform: translate(-50%, -50%); width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: var(--brand); box-shadow: var(--shadow-sm); cursor: pointer; z-index: 2; }
-.dot.on { background: #F2A71B; }
-.view.world .pin .face { width: 40px; height: 40px; }
-@media (max-width: 640px) {
-  .view.world .pin .face { width: 26px; height: 26px; }
-  .view.world .pin .face i { font-size: .7rem; right: -5px; }
-  .dot { width: 7px; height: 7px; border-width: 1.5px; }
-  .zoom { top: 8px; right: 8px; }
-  .zoom button { padding: 5px 9px; font-size: .66rem; }
-  .more { font-size: .62rem; padding: 4px 8px; gap: 4px; }
-  .more .flags { font-size: .78rem; }
+/* Bedienelemente */
+.map .zoom { position: absolute; top: 14px; right: 14px; z-index: 5; display: flex; gap: 2px; padding: 3px; background: rgba(255,255,255,.95); border: 1px solid var(--line); border-radius: var(--r-pill); box-shadow: var(--shadow-sm); }
+.map .zoom button { border: 0; background: none; font: 700 .78rem/1 var(--font-display); color: var(--ink-light); padding: 8px 14px; border-radius: var(--r-pill); cursor: pointer; }
+.map .zoom button.on { background: var(--brand); color: #fff; }
+.map .hint { position: absolute; left: 14px; bottom: 12px; z-index: 5; font: 600 .74rem/1 var(--font-display); color: var(--ink-light); background: rgba(255,255,255,.9); padding: 7px 11px; border-radius: var(--r-pill); box-shadow: var(--shadow-sm); pointer-events: none; }
+.map.touch .hint { display: none; }
+.map .more { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); z-index: 5; display: flex; align-items: center; gap: 7px; background: #fff; color: var(--brand-strong); border: 1.5px dashed var(--blau-3); border-radius: var(--r-pill); padding: 7px 13px 7px 11px; font: 700 .76rem/1 var(--font-display); box-shadow: var(--shadow-md); cursor: zoom-out; transition: transform .25s var(--ease), border-color .25s; }
+.map .more:hover { transform: translate(-3px, -50%); border-color: var(--brand); }
+.map .more[hidden] { display: none; }
+.map .more .flags { font-size: .95rem; letter-spacing: 1px; }
+
+/* Ansprechpartner unter der Karte */
+.team .countries { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.team .ctry { padding: 12px 14px; gap: 12px; }
+.team .ctry .mini { width: 44px; height: 44px; }
+.team .ctry .txt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.team .ctry.soon { padding-top: 12px; padding-bottom: 12px; }
+@media (max-width: 1080px) { .team .countries { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .map { aspect-ratio: 16 / 10; }
+  .team .countries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (prefers-reduced-motion: reduce) { .map, .map .view { transition: none; } }
-/* Hauptsitz-Schild auf der Weltkarte links unterhalb, damit die Punkte frei bleiben */
-.hq.small span { transform: translateX(-88%); margin-top: 9px; }
-/* Länderliste kompakter; Karte bleibt beim Scrollen der Liste sichtbar */
-.team { align-items: start; }
-.team .map-col { position: sticky; top: 96px; }
-.team .ctry { padding: 10px 14px; gap: 12px; }
-.team .ctry .mini { width: 40px; height: 40px; }
-.team .countries { grid-template-columns: 1fr 1fr; gap: 8px; }
-.team .countries .ctry:not(.soon) { grid-column: 1 / -1; }
-.team .ctry.soon { padding-top: 8px; padding-bottom: 8px; gap: 8px; }
-.team .ctry.soon .mini { width: 28px; height: 28px; font-size: 1.3rem; }
-@media (max-width: 900px) { .team .map-col { position: static; } }
-@media (max-width: 900px) and (min-width: 641px) { .team .countries .ctry:not(.soon) { grid-column: auto; } }
+@media (max-width: 640px) {
+  .map { aspect-ratio: 4 / 3.4; }
+  .map .hint { display: none; }
+  .map .zoom { top: 8px; right: 8px; }
+  .map .zoom button { padding: 6px 10px; font-size: .68rem; }
+  .map .more { left: 8px; top: auto; bottom: 10px; transform: none; font-size: .64rem; padding: 5px 9px; gap: 5px; }
+  .map .more:hover { transform: none; }
+  .map .more .flags { font-size: .8rem; }
+  .map .hq { width: 34px; }
+  .team .countries { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .map svg.land { transition: none; } }

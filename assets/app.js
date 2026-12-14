@@ -13,16 +13,8 @@ const CONFIG = {
 const C = window.COUNTRIES;
 const I = window.I18N;
 const HTML_KEYS = new Set(["f_privacy"]);
-// Pin-Positionen auf der Team-Landkarte (in % von Breite/Höhe des Bildes)
-// Europa-Karte (Startansicht)
-const PINS = { se: [58.2, 28.5], pl: [65.8, 62.9], bg: [80.5, 93.2], uk: [30.4, 55.2] };
-const HQ = [55.7, 63.2];
-// Weltkarte (assets/team/world-map.svg, Equal-Earth-Projektion)
-const WORLD_PINS = { us: [26.0, 25.7], ca: [26.6, 9.8], au: [83.6, 72.5], nz: [93.6, 90.5] };
-const WORLD_DOTS = { pl: [54.4, 15.2], se: [53.3, 9.0], bg: [56.1, 21.5], uk: [49.6, 14.6] };
-const WORLD_HQ = [53.0, 14.9];
-const inEurope = (c) => c in PINS;
-let mapView = "eu";
+// Länder in Europa (für die Karte: Europa-Ausschnitt bei Auswahl)
+const inEurope = (c) => ["pl", "se", "bg", "uk"].includes(c);
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const store = {
@@ -49,8 +41,8 @@ if (!C[country].langs.includes(lang)) lang = store.get("lang:" + country);
 if (!C[country].langs.includes(lang)) lang = C[country].langs[0];
 
 function setState(c, l) {
-  // Auf der Karte dorthin wechseln, wo das gewählte Land liegt
-  if (c !== country) mapView = inEurope(c) ? "eu" : "world";
+  // Auf der Karte dorthin zoomen, wo das gewählte Land liegt
+  if (c !== country) window.TeamMap.focus(c);
   country = c;
   lang = C[c].langs.includes(l) ? l : C[c].langs[0];
   store.set("land", country);
@@ -108,27 +100,10 @@ function render() {
     .map((l) => `<button type="button" data-lang="${l}" class="${l === lang ? "on" : ""}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`)
     .join("");
 
-  // Team-Landkarte: Europa (Start) und Weltkarte, Pins + Bögen zum Hauptsitz Berlin
+  // Team-Karte (assets/map.js)
   const face = (c) => C[c].photo ? `<img src="${C[c].photo}" alt="" width="48" height="48">` : `<span>${initials(C[c].contact)}</span>`;
-  const pin = (c, [x, y]) => `<button type="button" class="pin${c === country ? " on" : ""}${x > 70 ? " flip" : ""}" style="left:${x}%;top:${y}%" data-country="${c}" aria-label="${T.names[c]}: ${C[c].contact}">
-      <span class="face">${face(c)}<i>${C[c].flag}</i></span>
-      <span class="lbl"><b>${T.names[c]}</b><span>${C[c].contact}</span></span>
-    </button>`;
-  // Bogen zwischen zwei Punkten (in % der Karte); h = Höhe der Karte im SVG (Breite 1000)
-  const arc = (c, [x, y], [hx, hy], h, lift) => {
-    const X1 = x * 10, Y1 = y * h / 100, X2 = hx * 10, Y2 = hy * h / 100;
-    const d = Math.hypot(X2 - X1, Y2 - Y1);
-    return `<path class="${c === country ? "on" : ""}" d="M${X1},${Y1} Q${(X1 + X2) / 2},${Math.min(Y1, Y2) - d * lift} ${X2},${Y2}" vector-effect="non-scaling-stroke"/>`;
-  };
-  $("#pins").innerHTML = Object.keys(PINS).map((c) => pin(c, PINS[c])).join("");
-  $("#arcs").innerHTML = Object.keys(PINS).map((c) => arc(c, PINS[c], HQ, 852.5, 0.28)).join("");
-  $("#pinsWorld").innerHTML =
-    Object.keys(WORLD_DOTS).map((c) => `<button type="button" class="dot${c === country ? " on" : ""}" style="left:${WORLD_DOTS[c][0]}%;top:${WORLD_DOTS[c][1]}%" data-country="${c}" aria-label="${T.names[c]}: ${C[c].contact}"></button>`).join("") +
-    Object.keys(WORLD_PINS).map((c) => pin(c, WORLD_PINS[c])).join("");
-  $("#arcsWorld").innerHTML = Object.keys(WORLD_PINS).map((c) => arc(c, WORLD_PINS[c], WORLD_HQ, 445.7, 0.22)).join("");
-  $("#hqWorld").style.cssText = `left:${WORLD_HQ[0]}%;top:${WORLD_HQ[1]}%`;
-  $("#moreFlags").textContent = Object.keys(WORLD_PINS).map((c) => C[c].flag).join(" ");
-  showView(mapView);
+  window.TeamMap.update({ T, C, country, face });
+  $("#moreFlags").textContent = Object.keys(C).filter((c) => !inEurope(c)).map((c) => C[c].flag).join(" ");
 
   // Länderliste neben der Karte
   $("#countries").innerHTML = Object.keys(C).map((c) => `
@@ -180,56 +155,11 @@ $("#lang").addEventListener("click", (e) => {
   const b = e.target.closest("[data-lang]");
   if (b) setState(country, b.dataset.lang);
 });
-for (const id of ["#countries", "#pins", "#pinsWorld"]) $(id).addEventListener("click", (e) => {
+for (const id of ["#countries", "#marks"]) $(id).addEventListener("click", (e) => {
   const b = e.target.closest("[data-country]");
   if (b) setState(b.dataset.country, store.get("lang:" + b.dataset.country));
 });
-// ---------- Karte: Europa ↔ Welt ----------
-function showView(v) {
-  mapView = v;
-  const map = $("#map");
-  map.dataset.view = v;
-  for (const b of $$(".zoom button", map)) {
-    b.classList.toggle("on", b.dataset.view === v);
-    b.setAttribute("aria-pressed", b.dataset.view === v);
-  }
-  // Nur die sichtbare Ansicht ist bedienbar
-  for (const el of $$(".view", map)) el.inert = !el.classList.contains(v);
-}
-$(".zoom").addEventListener("click", (e) => { const b = e.target.closest("[data-view]"); if (b) showView(b.dataset.view); });
-$("#toWorld").addEventListener("click", () => showView("world"));
-$("#toEurope").addEventListener("click", () => showView("eu"));
-// Herauszoomen per Trackpad/Strg+Mausrad und Zwei-Finger-Geste auf der Karte
-{
-  const map = $("#map");
-  let acc = 0, t0 = 0;
-  map.addEventListener("wheel", (e) => {
-    if (!e.ctrlKey) return; // normales Scrollen nicht abfangen
-    e.preventDefault();
-    if (e.timeStamp - t0 > 400) acc = 0;
-    t0 = e.timeStamp;
-    acc += e.deltaY;
-    if (acc > 40 && mapView === "eu") { showView("world"); acc = 0; }
-    if (acc < -40 && mapView === "world") { showView("eu"); acc = 0; }
-  }, { passive: false });
-  let d0 = 0;
-  const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-  map.addEventListener("touchstart", (e) => { d0 = e.touches.length === 2 ? dist(e.touches) : 0; }, { passive: true });
-  map.addEventListener("touchmove", (e) => {
-    if (!d0 || e.touches.length !== 2) return;
-    e.preventDefault();
-    const r = dist(e.touches) / d0;
-    if (r < 0.8 && mapView === "eu") { showView("world"); d0 = 0; }
-    if (r > 1.25 && mapView === "world") { showView("eu"); d0 = 0; }
-  }, { passive: false });
-  // Safari (iPhone/Mac) meldet Zwei-Finger-Zoom als eigene Geste
-  map.addEventListener("gesturestart", (e) => e.preventDefault());
-  map.addEventListener("gesturechange", (e) => {
-    e.preventDefault();
-    if (e.scale < 0.8 && mapView === "eu") showView("world");
-    if (e.scale > 1.25 && mapView === "world") showView("eu");
-  });
-}
+window.TeamMap.init($("#map"));
 
 for (const s of ["#f-origin", "#f-topic", "#f-volume"]) $(s).addEventListener("change", (e) => { e.target.dataset.touched = "1"; });
 

@@ -22,10 +22,10 @@
       <span class="wm">Business Immigration <span class="l2">Grant Service</span></span>
     </a>
     <nav class="nav" id="nav">
+      <a href="#laender" data-i="nav_countries"></a>
       <a href="#gis" data-i="nav_gis"></a>
       <a href="#foerderung" data-i="nav_funding"></a>
       <a href="#ablauf" data-i="nav_process"></a>
-      <a href="#laender" data-i="nav_countries"></a>
       <a href="#kontakt" data-i="nav_contact"></a>
     </nav>
     <div class="tools">
@@ -93,8 +93,36 @@
     </div>
   </section>
 
+  <!-- Länder -->
+  <section id="laender" class="alt">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="eyebrow" data-i="ctry_eye"></div>
+        <h2><span data-i="ctry_h2a"></span><em data-i="ctry_h2b"></em></h2>
+        <p class="lead" data-i="ctry_intro"></p>
+      </div>
+      <div class="team rv">
+        <div class="map-col">
+        <!-- Zoombare Karte: Start Europa, Mausrad/Umschalter bis zur Weltkarte -->
+        <div class="map" id="map">
+          <svg class="land" aria-hidden="true"><g id="land"></g></svg>
+          <svg class="arcs" id="arcs" aria-hidden="true"></svg>
+          <div id="marks"></div>
+          <button type="button" class="more" id="toWorld"><span class="arr">←</span><span class="flags" id="moreFlags"></span><span data-i="map_more"></span></button>
+          <div class="zoom" role="group">
+            <button type="button" data-view="eu" data-i="map_europe"></button>
+            <button type="button" data-view="world" data-i="map_world"></button>
+          </div>
+          <div class="hint" data-i="map_hint"></div>
+        </div>
+        </div>
+        <div class="countries" id="countries"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Was ist der Service? -->
-  <section id="gis" class="alt">
+  <section id="gis">
     <div class="wrap gis-grid">
       <div class="rv">
         <div class="eyebrow" data-i="gis_eye"></div>
@@ -117,7 +145,7 @@
   </section>
 
   <!-- Förderung -->
-  <section id="foerderung">
+  <section id="foerderung" class="alt">
     <div class="wrap">
       <div class="sec-head rv">
         <div class="eyebrow" data-i="fund_eye"></div>
@@ -154,7 +182,7 @@
   </section>
 
   <!-- Ablauf -->
-  <section id="ablauf" class="alt">
+  <section id="ablauf">
     <div class="wrap">
       <div class="sec-head rv">
         <div class="eyebrow" data-i="proc_eye"></div>
@@ -164,45 +192,6 @@
         <div class="step rv"><div class="num">01</div><div class="eyebrow" data-i="step_1"></div><h3 data-i="s1_t"></h3><p data-i="s1_p"></p><div class="foot" data-i="s1_f"></div></div>
         <div class="step rv"><div class="num">02</div><div class="eyebrow" data-i="step_2"></div><h3 data-i="s2_t"></h3><p data-i="s2_p"></p><div class="foot" data-i="s2_f"></div></div>
         <div class="step rv"><div class="num">03</div><div class="eyebrow" data-i="step_3"></div><h3 data-i="s3_t"></h3><p data-i="s3_p"></p><div class="foot" data-i="s3_f"></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Länder -->
-  <section id="laender">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <div class="eyebrow" data-i="ctry_eye"></div>
-        <h2><span data-i="ctry_h2a"></span><em data-i="ctry_h2b"></em></h2>
-        <p class="lead" data-i="ctry_intro"></p>
-      </div>
-      <div class="team rv">
-        <div class="map-col">
-        <!-- Zwei Ansichten: Europa (Start) und Weltkarte (herauszoomen) -->
-        <div class="map" id="map" data-view="eu">
-          <div class="view eu">
-            <img src="assets/team/team-map.png" alt="" width="1400" height="1329" loading="lazy">
-            <svg class="arcs" id="arcs" viewBox="0 0 1000 852.5" preserveAspectRatio="none" aria-hidden="true"></svg>
-            <div class="hq" style="left:55.7%;top:63.2%"><span data-i="map_hq"></span></div>
-            <div id="pins"></div>
-            <div class="soon-tag" style="left:33%;top:77%">🇫🇷 <span data-i="map_l3"></span></div>
-            <div class="soon-tag" style="left:47%;top:36%">🇳🇴 <span data-i="map_l3"></span></div>
-            <button type="button" class="more" id="toWorld"><span class="arr">←</span><span class="flags" id="moreFlags"></span><span data-i="map_more"></span></button>
-          </div>
-          <div class="view world">
-            <img src="assets/team/world-map.svg" alt="" width="1012" height="451" loading="lazy">
-            <svg class="arcs" id="arcsWorld" viewBox="0 0 1000 445.7" preserveAspectRatio="none" aria-hidden="true"></svg>
-            <button type="button" class="eu-zone" id="toEurope" data-i-aria="map_europe"></button>
-            <div class="hq small" id="hqWorld"><span data-i="map_hq"></span></div>
-            <div id="pinsWorld"></div>
-          </div>
-          <div class="zoom" role="group">
-            <button type="button" data-view="eu" data-i="map_europe"></button>
-            <button type="button" data-view="world" data-i="map_world"></button>
-          </div>
-        </div>
-        </div>
-        <div class="countries" id="countries"></div>
       </div>
     </div>
   </section>
@@ -307,10 +296,10 @@
       </div>
       <div>
         <h4 data-i="foot_nav"></h4>
+        <a href="#laender" data-i="nav_countries"></a>
         <a href="#gis" data-i="nav_gis"></a>
         <a href="#foerderung" data-i="nav_funding"></a>
         <a href="#ablauf" data-i="nav_process"></a>
-        <a href="#laender" data-i="nav_countries"></a>
         <a href="#kontakt" data-i="nav_contact"></a>
       </div>
       <div>
@@ -329,6 +318,7 @@
 
 <script src="assets/i18n.js"></script>
 <script src="assets/countries.js"></script>
+<script src="assets/map.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
