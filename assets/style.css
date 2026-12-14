@@ -463,3 +463,16 @@ footer .logo svg.lg { height: 140px; }
   .header .wrap { height: calc(90px - 24px * var(--p)); }
   .header .logo svg.lg { height: calc(80px - 26px * var(--p)); }
 }
+
+/* Handy: Ansprechpartner kompakt in zwei Spalten */
+@media (max-width: 640px) {
+  .team .countries { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .team .ctry { padding: 10px 10px; gap: 9px; border-radius: 12px; }
+  .team .ctry .mini { width: 34px; height: 34px; }
+  .team .ctry .txt b { font-size: .84rem; line-height: 1.2; overflow-wrap: anywhere; }
+  .team .ctry .txt .who { font-size: .72rem; line-height: 1.25; }
+  .team .ctry:not(.soon) .txt small, .team .ctry .go { display: none; }
+  .team .ctry.soon { padding-top: 8px; padding-bottom: 8px; }
+  .team .ctry.soon .mini { width: 24px; height: 24px; font-size: 1.15rem; }
+  .team .ctry.soon small { font-size: .7rem; }
+}
