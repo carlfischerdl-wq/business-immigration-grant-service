@@ -77,6 +77,51 @@ window.COUNTRY_COPY = {
       greet: "Guten Tag! US-Unternehmen erwarten oft, mit einem Bundesstaat ein Paket auszuhandeln. In Deutschland läuft das anders – verhandelt wird wenig, aber in den Regeln steckt viel Geld, wenn man sie kennt. Sie zu kennen ist meine Aufgabe. Wir sprechen Englisch oder Deutsch.",
     },
   },
+  // Kanada: CETA, Förderung in Ebenen wie SR&ED/IRAP
+  ca: {
+    en: {
+      hero_h1a: "From Canada to Germany.",
+      hero_h1b: "CETA opened the door.",
+      hero_sub: "CETA, the trade agreement between the EU and Canada, has removed almost all tariffs since 2017. Germany, the EU's largest economy, is the obvious base for many Canadian companies – and it funds new sites, jobs and R&D with grants, development loans and a research tax allowance.",
+      greet: "Hello! Canadian companies often know programmes like SR&ED or IRAP. German funding also works in layers – federal, state and EU programmes that can be combined if you apply in the right order and before your project starts. I'll guide you through it, in English or German. Funding for start-ups is one of my specialities.",
+    },
+    de: {
+      hero_h1a: "Von Kanada nach Deutschland.",
+      hero_h1b: "CETA hat die Tür geöffnet.",
+      hero_sub: "Seit 2017 hat CETA, das Handelsabkommen zwischen der EU und Kanada, fast alle Zölle abgeschafft. Deutschland, die größte Volkswirtschaft der EU, ist für viele kanadische Unternehmen der naheliegende Standort – und fördert neue Standorte, Arbeitsplätze und Forschung mit Zuschüssen, Förderkrediten und der Forschungszulage.",
+      greet: "Guten Tag! Kanadische Unternehmen kennen oft Programme wie SR&ED oder IRAP. Auch deutsche Förderung funktioniert in Ebenen – Bund, Länder und EU, kombinierbar, wenn man in der richtigen Reihenfolge und vor Projektstart beantragt. Ich führe Sie durch, auf Englisch oder Deutsch. Ein Schwerpunkt von mir ist die Förderung von Start-ups.",
+    },
+  },
+  // Australien: R&D Tax Incentive ↔ Forschungszulage, Zeitverschiebung
+  au: {
+    en: {
+      hero_h1a: "From Australia to Europe.",
+      hero_h1b: "With funding from Germany.",
+      hero_sub: "Germany is the EU's largest economy and a gateway to a single market of around 450 million people. For Australian companies opening a European base, it offers grants for new sites and jobs, low-interest development loans and a research tax allowance for R&D.",
+      greet: "Hello! Australian companies know the R&D Tax Incentive – Germany has its own counterpart, the Forschungszulage, plus grants and loans that can be combined with it. What matters is timing: every application must be in before the project starts. I'll take care of that, in English or German – at times that work across the time difference.",
+    },
+    de: {
+      hero_h1a: "Von Australien nach Europa.",
+      hero_h1b: "Mit Förderung aus Deutschland.",
+      hero_sub: "Deutschland ist die größte Volkswirtschaft der EU und das Tor zu einem Binnenmarkt mit rund 450 Millionen Menschen. Australischen Unternehmen, die eine Basis in Europa aufbauen, bietet es Zuschüsse für neue Standorte und Arbeitsplätze, zinsgünstige Förderkredite und die Forschungszulage für Forschung und Entwicklung.",
+      greet: "Guten Tag! Australische Unternehmen kennen den R&D Tax Incentive – in Deutschland gibt es mit der Forschungszulage ein Gegenstück, dazu Zuschüsse und Kredite, die sich kombinieren lassen. Entscheidend ist das Timing: Jeder Antrag muss vor Projektstart gestellt sein. Darum kümmere ich mich – auf Englisch oder Deutsch und zu Zeiten, die trotz Zeitverschiebung für Sie passen.",
+    },
+  },
+  // Neuseeland: Freihandelsabkommen EU–NZ seit Mai 2024
+  nz: {
+    en: {
+      hero_h1a: "From New Zealand to Germany.",
+      hero_h1b: "Free trade meets funding.",
+      hero_sub: "The free trade agreement between the EU and New Zealand has been in force since May 2024. Germany, the EU's largest economy, supports companies that set up a site there with grants, development loans and a research tax allowance – as long as they apply before the project starts.",
+      greet: "Kia ora! For a New Zealand company, Germany is a long way away – but the funding rules are clear once you know them: federal, state and EU programmes, combined in the right order. I'll take care of that for you, in English or German, at times that suit your time zone.",
+    },
+    de: {
+      hero_h1a: "Von Neuseeland nach Deutschland.",
+      hero_h1b: "Freihandel trifft Förderung.",
+      hero_sub: "Seit Mai 2024 gilt das Freihandelsabkommen zwischen der EU und Neuseeland. Deutschland, die größte Volkswirtschaft der EU, unterstützt Unternehmen, die hier einen Standort aufbauen, mit Zuschüssen, Förderkrediten und der Forschungszulage – vorausgesetzt, der Antrag wird vor Projektstart gestellt.",
+      greet: "Guten Tag! Für ein neuseeländisches Unternehmen ist Deutschland weit weg – aber die Förderregeln sind klar, wenn man sie kennt: Programme von Bund, Ländern und EU, in der richtigen Reihenfolge kombiniert. Darum kümmere ich mich – auf Englisch oder Deutsch und zu Zeiten, die zu Ihrer Zeitzone passen.",
+    },
+  },
 };
 
 // Erfolgsgeschichten pro Land. Solange eine Liste leer ist, bleibt der Abschnitt unsichtbar.
@@ -87,4 +132,4 @@ window.COUNTRY_COPY = {
 //   pl: { title: "Nowy zakład w Saksonii", text: "…" },
 //   en: { title: "New plant in Saxony", text: "…" },
 // }],
-window.STORIES = { pl: [], se: [], bg: [], uk: [], us: [] };
+window.STORIES = { pl: [], se: [], bg: [], uk: [], us: [], ca: [], au: [], nz: [] };

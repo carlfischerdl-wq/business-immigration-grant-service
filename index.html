@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Business Immigration Grant Service</title>
+  <title>BIGS – Business Immigration Grant Service</title>
   <meta name="description" content="Your contact for German state funding when investing in Germany.">
   <meta name="theme-color" content="#0E1628">
   <meta name="robots" content="noindex, nofollow"><!-- Entwurf: nicht in Google aufnehmen -->
@@ -178,13 +178,28 @@
       </div>
       <div class="team rv">
         <div class="map-col">
-        <div class="map" id="map">
-          <img src="assets/team/team-map.png" alt="" width="1400" height="1329" loading="lazy">
-          <svg class="arcs" id="arcs" viewBox="0 0 1000 852.5" preserveAspectRatio="none" aria-hidden="true"></svg>
-          <div class="hq" style="left:55.7%;top:63.2%"><span data-i="map_hq"></span></div>
-          <div id="pins"></div>
-          <div class="soon-tag" style="left:33%;top:77%">🇫🇷 <span data-i="map_l3"></span></div>
-          <div class="soon-tag" style="left:47%;top:36%">🇳🇴 <span data-i="map_l3"></span></div>
+        <!-- Zwei Ansichten: Europa (Start) und Weltkarte (herauszoomen) -->
+        <div class="map" id="map" data-view="eu">
+          <div class="view eu">
+            <img src="assets/team/team-map.png" alt="" width="1400" height="1329" loading="lazy">
+            <svg class="arcs" id="arcs" viewBox="0 0 1000 852.5" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="hq" style="left:55.7%;top:63.2%"><span data-i="map_hq"></span></div>
+            <div id="pins"></div>
+            <div class="soon-tag" style="left:33%;top:77%">🇫🇷 <span data-i="map_l3"></span></div>
+            <div class="soon-tag" style="left:47%;top:36%">🇳🇴 <span data-i="map_l3"></span></div>
+            <button type="button" class="more" id="toWorld"><span class="arr">←</span><span class="flags" id="moreFlags"></span><span data-i="map_more"></span></button>
+          </div>
+          <div class="view world">
+            <img src="assets/team/world-map.svg" alt="" width="1012" height="451" loading="lazy">
+            <svg class="arcs" id="arcsWorld" viewBox="0 0 1000 445.7" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <button type="button" class="eu-zone" id="toEurope" data-i-aria="map_europe"></button>
+            <div class="hq small" id="hqWorld"><span data-i="map_hq"></span></div>
+            <div id="pinsWorld"></div>
+          </div>
+          <div class="zoom" role="group">
+            <button type="button" data-view="eu" data-i="map_europe"></button>
+            <button type="button" data-view="world" data-i="map_world"></button>
+          </div>
         </div>
         </div>
         <div class="countries" id="countries"></div>
@@ -306,7 +321,7 @@
       </div>
     </div>
     <div class="legal">
-      <span>© <span id="year"></span> IL Innovationslabor GmbH · Business Immigration Grant Service</span>
+      <span>© <span id="year"></span> IL Innovationslabor GmbH · BIGS</span>
       <div><a href="#" data-i="imprint"></a><a href="#" data-i="privacy"></a></div>
     </div>
   </div>
