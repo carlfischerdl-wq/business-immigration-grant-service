@@ -1,20 +1,21 @@
-// Länder & Übersetzungen. Jedes Land hat eine Landessprache und eine Zweitsprache
+// Länder & Übersetzungen. speaks = gesprochene Sprachen (Namen je Seitensprache in langnames). Jedes Land hat eine Landessprache und eine Zweitsprache
 // (bei USA/UK: Englisch + Deutsch). Texte mit HTML stehen in HTML_KEYS (app.js).
 
 window.COUNTRIES = {
-  pl: { flag: "🇵🇱", contact: "Natasza Kopka", langs: ["pl", "en"], endonyms: "Polski · English", speaks: "Polski · Deutsch · English" },
-  se: { flag: "🇸🇪", contact: "Atanas Pavlov", photo: "assets/team/atanas-pavlov.jpg", langs: ["sv", "en"], endonyms: "Svenska · English", speaks: "Svenska · Български · Deutsch · English" },
-  bg: { flag: "🇧🇬", contact: "Atanas Pavlov", photo: "assets/team/atanas-pavlov.jpg", langs: ["bg", "en"], endonyms: "Български · English", speaks: "Български · Svenska · Deutsch · English" },
-  us: { flag: "🇺🇸", contact: "Dr. Pablo Berger", photo: "assets/team/pablo-berger.jpg", langs: ["en", "de"], endonyms: "English · Deutsch", speaks: "English · Deutsch" },
-  uk: { flag: "🇬🇧", contact: "Dr. Pablo Berger", photo: "assets/team/pablo-berger.jpg", langs: ["en", "de"], endonyms: "English · Deutsch", speaks: "English · Deutsch" },
-  ca: { flag: "🇨🇦", contact: "Stefan Wiesig", photo: "assets/team/stefan-wiesig.jpg", langs: ["en", "de"], endonyms: "English · Deutsch", speaks: "English · Deutsch" },
-  au: { flag: "🇦🇺", contact: "Stefan Wiesig", photo: "assets/team/stefan-wiesig.jpg", langs: ["en", "de"], endonyms: "English · Deutsch", speaks: "English · Deutsch" },
-  nz: { flag: "🇳🇿", contact: "Stefan Wiesig", photo: "assets/team/stefan-wiesig.jpg", langs: ["en", "de"], endonyms: "English · Deutsch", speaks: "English · Deutsch" },
+  pl: { flag: "🇵🇱", contact: "Natasza Kopka", langs: ["pl", "en"], endonyms: "Polski · English", speaks: ["pl", "de", "en"] },
+  se: { flag: "🇸🇪", contact: "Atanas Pavlov", photo: "assets/team/atanas-pavlov.jpg", langs: ["sv", "en"], endonyms: "Svenska · English", speaks: ["sv", "bg", "de", "en"] },
+  bg: { flag: "🇧🇬", contact: "Atanas Pavlov", photo: "assets/team/atanas-pavlov.jpg", langs: ["bg", "en"], endonyms: "Български · English", speaks: ["bg", "sv", "de", "en"] },
+  us: { flag: "🇺🇸", contact: "Dr. Pablo Berger", photo: "assets/team/pablo-berger.jpg", langs: ["en", "de"], endonyms: "English · Deutsch", speaks: ["en", "de"] },
+  uk: { flag: "🇬🇧", contact: "Dr. Pablo Berger", photo: "assets/team/pablo-berger.jpg", langs: ["en", "de"], endonyms: "English · Deutsch", speaks: ["en", "de"] },
+  ca: { flag: "🇨🇦", contact: "Stefan Wiesig", photo: "assets/team/stefan-wiesig.jpg", langs: ["en", "de"], endonyms: "English · Deutsch", speaks: ["en", "de"] },
+  au: { flag: "🇦🇺", contact: "Stefan Wiesig", photo: "assets/team/stefan-wiesig.jpg", langs: ["en", "de"], endonyms: "English · Deutsch", speaks: ["en", "de"] },
+  nz: { flag: "🇳🇿", contact: "Stefan Wiesig", photo: "assets/team/stefan-wiesig.jpg", langs: ["en", "de"], endonyms: "English · Deutsch", speaks: ["en", "de"] },
 };
 
 window.I18N = {
   // ---------------------------------------------------------------- English
   en: {
+    langnames: { pl: "Polish", sv: "Swedish", bg: "Bulgarian", de: "German", en: "English" },
     names: { pl: "Poland", se: "Sweden", bg: "Bulgaria", us: "USA", uk: "United Kingdom", ca: "Canada", au: "Australia", nz: "New Zealand" },
     from: { pl: "from Poland", se: "from Sweden", bg: "from Bulgaria", us: "from the USA", uk: "from the UK", ca: "from Canada", au: "from Australia", nz: "from New Zealand" },
     nav_funding: "Services", nav_process: "How we work", nav_countries: "Team", nav_contact: "Contact",
@@ -78,6 +79,7 @@ window.I18N = {
 
   // ---------------------------------------------------------------- Deutsch
   de: {
+    langnames: { pl: "Polnisch", sv: "Schwedisch", bg: "Bulgarisch", de: "Deutsch", en: "Englisch" },
     names: { pl: "Polen", se: "Schweden", bg: "Bulgarien", us: "USA", uk: "Großbritannien", ca: "Kanada", au: "Australien", nz: "Neuseeland" },
     from: { pl: "aus Polen", se: "aus Schweden", bg: "aus Bulgarien", us: "aus den USA", uk: "aus Großbritannien", ca: "aus Kanada", au: "aus Australien", nz: "aus Neuseeland" },
     nav_funding: "Leistungen", nav_process: "Ablauf", nav_countries: "Team", nav_contact: "Kontakt",
@@ -141,6 +143,7 @@ window.I18N = {
 
   // ---------------------------------------------------------------- Polski
   pl: {
+    langnames: { pl: "polski", sv: "szwedzki", bg: "bułgarski", de: "niemiecki", en: "angielski" },
     names: { pl: "Polska", se: "Szwecja", bg: "Bułgaria", us: "USA", uk: "Wielka Brytania", ca: "Kanada", au: "Australia", nz: "Nowa Zelandia" },
     from: { pl: "z Polski", se: "ze Szwecji", bg: "z Bułgarii", us: "z USA", uk: "z Wielkiej Brytanii", ca: "z Kanady", au: "z Australii", nz: "z Nowej Zelandii" },
     nav_funding: "Usługi", nav_process: "Jak działamy", nav_countries: "Zespół", nav_contact: "Kontakt",
@@ -204,6 +207,7 @@ window.I18N = {
 
   // ---------------------------------------------------------------- Svenska
   sv: {
+    langnames: { pl: "polska", sv: "svenska", bg: "bulgariska", de: "tyska", en: "engelska" },
     names: { pl: "Polen", se: "Sverige", bg: "Bulgarien", us: "USA", uk: "Storbritannien", ca: "Kanada", au: "Australien", nz: "Nya Zeeland" },
     from: { pl: "från Polen", se: "från Sverige", bg: "från Bulgarien", us: "från USA", uk: "från Storbritannien", ca: "från Kanada", au: "från Australien", nz: "från Nya Zeeland" },
     nav_funding: "Tjänster", nav_process: "Så arbetar vi", nav_countries: "Team", nav_contact: "Kontakt",
@@ -267,6 +271,7 @@ window.I18N = {
 
   // ---------------------------------------------------------------- Български
   bg: {
+    langnames: { pl: "полски", sv: "шведски", bg: "български", de: "немски", en: "английски" },
     names: { pl: "Полша", se: "Швеция", bg: "България", us: "САЩ", uk: "Обединеното кралство", ca: "Канада", au: "Австралия", nz: "Нова Зеландия" },
     from: { pl: "от Полша", se: "от Швеция", bg: "от България", us: "от САЩ", uk: "от Обединеното кралство", ca: "от Канада", au: "от Австралия", nz: "от Нова Зеландия" },
     nav_funding: "Услуги", nav_process: "Как работим", nav_countries: "Екип", nav_contact: "Контакт",

@@ -59,6 +59,8 @@ function render() {
   // Länderspezifische Texte (countries.js) überschreiben die allgemeinen
   const T = { ...I[lang], ...((window.COUNTRY_COPY[country] || {})[lang] || {}) };
   document.documentElement.lang = lang;
+  // Gesprochene Sprachen in der Seitensprache, z. B. „English · German“
+  const speaks = (c) => C[c].speaks.map((l) => T.langnames[l]).join(" · ");
 
   for (const el of $$("[data-i]")) {
     const k = el.dataset.i;
@@ -87,7 +89,7 @@ function render() {
       case "tel": el.textContent = CONFIG.phone; el.href = "tel:" + tel; break;
       case "telLink": el.href = "tel:" + tel; break;
       case "mailLink": el.href = "mailto:" + CONFIG.email; break;
-      case "langs": el.textContent = `${T.lang_label}: ${C[country].speaks}`; break;
+      case "langs": el.textContent = `${T.lang_label}: ${speaks(country)}`; break;
     }
   }
 
@@ -108,7 +110,7 @@ function render() {
   $("#countries").innerHTML = Object.keys(C).map((c) => `
     <button type="button" class="ctry${c === country ? " on" : ""}" data-country="${c}">
       <span class="mini">${face(c)}</span>
-      <span class="txt"><b>${C[c].flag} ${T.names[c]}</b><span class="who">${C[c].contact}</span><small>${C[c].speaks}</small></span>
+      <span class="txt"><b>${C[c].flag} ${T.names[c]}</b><span class="who">${C[c].contact}</span><small>${speaks(c)}</small></span>
       <span class="go">→</span>
     </button>`).join("") + [["fr", "🇫🇷"], ["no", "🇳🇴"]].map(([c, f]) => `
     <div class="ctry soon" aria-disabled="true">
