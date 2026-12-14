@@ -188,6 +188,20 @@ if ("IntersectionObserver" in window) {
   $$(".rv").forEach((el) => io.observe(el));
 } else $$(".rv").forEach((el) => el.classList.add("in"));
 
+// ---------- Handy: Kontaktleiste unten ----------
+// Sichtbar, sobald der Kopfbereich weggescrollt ist – aber nicht über Kontakt und Footer.
+if ("IntersectionObserver" in window) {
+  const bar = $("#mbar"), seen = new Map();
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => seen.set(e.target, e.isIntersecting));
+    const show = ![...seen.values()].some(Boolean);
+    bar.classList.toggle("show", show);
+    bar.setAttribute("aria-hidden", !show);
+    bar.inert = !show;
+  });
+  [".hero", "#kontakt", "footer"].forEach((s) => io.observe($(s)));
+}
+
 // ---------- Kontaktformular ----------
 $("#form").addEventListener("submit", async (e) => {
   e.preventDefault();

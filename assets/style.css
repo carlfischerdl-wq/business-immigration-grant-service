@@ -219,7 +219,6 @@ footer .legal a { display: inline; }
   body { font-size: 16px; }
   .wrap { padding: 0 16px; }
   .header .wrap { gap: 10px; height: 66px; }
-  .nav.open { top: 66px; }
   .logo small, .header .btn { display: none; }
   .logo svg { width: 34px; height: 34px; }
   .country select { padding: 9px 26px 9px 10px; background-position: right 9px center; font-size: .85rem; }
@@ -476,3 +475,55 @@ footer .logo svg.lg { height: 140px; }
   .team .ctry.soon .mini { width: 24px; height: 24px; font-size: 1.15rem; }
   .team .ctry.soon small { font-size: .7rem; }
 }
+
+/* Aufklappmenü direkt unter der (unterschiedlich hohen) Kopfzeile */
+.nav.open { top: 100%; }
+
+/* Länderauswahl: Flagge nur auf dem Handy als eigenes Element */
+.cflag { display: none; }
+.country select option { color: var(--ink); }
+
+/* Kontaktleiste unten: nur Handy */
+.mbar { display: none; }
+
+@media (max-width: 640px) {
+  /* 3) Länderauswahl: saubere Flagge, 16 px gegen iPhone-Zoom */
+  .cflag { display: block; position: absolute; left: 11px; top: 50%; transform: translateY(-52%); font-size: 1.15rem; line-height: 1; pointer-events: none; }
+  .country select { width: 62px; max-width: none; font-size: 16px; color: transparent; padding: 8px 24px 8px 10px; }
+
+  /* 5) Vorteile kompakter */
+  .highlights > div { padding: 18px 4px; }
+  .highlights b { font-size: 1.15rem; margin-bottom: 4px; }
+  .highlights p { font-size: .92rem; }
+
+  /* 2) Leistungs-Kacheln: Symbol neben dem Titel */
+  #foerderung .card { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-items: center; padding: 18px; }
+  #foerderung .card .ico { width: 40px; height: 40px; margin: 0; }
+  #foerderung .card .ico svg { width: 21px; height: 21px; }
+  #foerderung .card h3 { margin: 0; font-size: 1.05rem; line-height: 1.25; }
+  #foerderung .card p, #foerderung .card .tag { grid-column: 1 / -1; justify-self: start; }
+  #foerderung .card p { margin-top: 8px; font-size: .92rem; }
+  #foerderung .card .tag { margin-top: 10px; }
+  #foerderung .grid3 { gap: 10px; }
+
+  /* 4) Drei Schritte: Ziffer neben dem Titel */
+  .steps { gap: 10px; }
+  .step { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; padding: 18px 18px 14px; }
+  .step .num { font-size: 2rem; margin: 0; }
+  .step .eyebrow { display: none; }
+  .step h3 { margin: 0; font-size: 1.05rem; }
+  .step p, .step .foot { grid-column: 1 / -1; }
+  .step p { margin: 8px 0 12px; font-size: .92rem; }
+  .step .foot { padding-top: 10px; font-size: .84rem; }
+
+  /* 6) Formular: Namen und Firma/Land nebeneinander */
+  .row2.keep { grid-template-columns: 1fr 1fr; gap: 0 10px; }
+
+  /* 1) Kontaktleiste */
+  .mbar { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.94); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .3s var(--ease); }
+  .mbar.show { transform: none; }
+  .mbar .btn { flex: 1; justify-content: center; padding: 13px 16px; font-size: .95rem; }
+  .mbar-call { width: 48px; flex-shrink: 0; display: grid; place-items: center; border-radius: var(--r-pill); border: 1.5px solid var(--line-strong); background: #fff; }
+  .mbar-call svg { width: 20px; height: 20px; fill: none; stroke: var(--brand); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+}
+@media (prefers-reduced-motion: reduce) { .mbar { transition: none; } }
