@@ -538,3 +538,7 @@ footer .logo svg.lg .c1 { fill: #E1EDF7; }
 footer .logo svg.lg .c2 { fill: #B3CFE6; }
 footer .logo svg.lg .c3 { fill: #79B5DC; }
 footer .logo svg.lg .c4 { fill: #3893CB; }
+/* Logo: nur „BIGS" horizontal, ohne Treppe */
+.header .logo svg.lg { height: calc(46px - 12px * var(--p)); }
+footer .logo svg.lg { height: 60px; }
+@media (max-width: 640px) { .header .logo svg.lg { height: calc(38px - 10px * var(--p)); } }
