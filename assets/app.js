@@ -169,7 +169,10 @@ burger.addEventListener("click", () => {
 });
 $$("#nav a").forEach((a) => a.addEventListener("click", () => { $("#nav").classList.remove("open"); burger.setAttribute("aria-expanded", false); }));
 
-addEventListener("scroll", () => $(".header").classList.toggle("scrolled", scrollY > 8), { passive: true });
+const setHeader = () => $(".header").classList.toggle("scrolled", scrollY > 8);
+addEventListener("scroll", setHeader, { passive: true });
+addEventListener("load", setHeader);
+setHeader();
 
 // Sanftes Einblenden beim Scrollen
 if ("IntersectionObserver" in window) {

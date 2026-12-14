@@ -451,3 +451,21 @@ footer .logo .wm .l2 { color: var(--blau-3); }
 footer .logo svg.lg { height: 110px; }
 footer .logo svg.lg text.l2 { fill: var(--blau-3); }
 @media (max-width: 640px) { .logo svg.lg { height: 54px; } }
+/* Großes Logo ganz oben, beim Scrollen schrumpft die Kopfzeile weich zurück.
+   Die Kopfzeile belegt immer gleich viel Platz (negativer Rand), damit nichts springt. */
+.header { margin-bottom: -36px; transition: margin-bottom .35s var(--ease), border-color .25s; }
+.header .wrap { height: 112px; transition: height .35s var(--ease); }
+.logo svg.lg { height: 102px; transition: height .35s var(--ease); }
+.header.scrolled { margin-bottom: 0; }
+.header.scrolled .wrap { height: 76px; }
+.header.scrolled .logo svg.lg { height: 66px; }
+footer .logo svg.lg { height: 140px; }
+@media (max-width: 640px) {
+  .header { margin-bottom: -24px; }
+  .header .wrap { height: 90px; }
+  .logo svg.lg { height: 80px; }
+  .header.scrolled { margin-bottom: 0; }
+  .header.scrolled .wrap { height: 66px; }
+  .header.scrolled .logo svg.lg { height: 54px; }
+}
+@media (prefers-reduced-motion: reduce) { .header, .header .wrap, .logo svg.lg { transition: none; } }
