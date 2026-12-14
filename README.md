@@ -24,3 +24,6 @@ ein Ansprechpartner für staatliche Förderung in Deutschland.
 - Orte der Pins stehen als Längen-/Breitengrad oben in `assets/map.js` (`SPOTS`).
 - Die Weltkarte ist aus Natural-Earth-Daten (gemeinfrei, Maßstab 1:50 Mio.) erzeugt. `assets/team/team-map.png`
   (alte Europakarte) wird nicht mehr verwendet.
+
+## Nach Änderungen
+In `index.html` die Versionsnummer `?v=…` an den Dateien erhöhen (z. B. Datum + Uhrzeit), damit Browser keine alten Dateien aus dem Zwischenspeicher mischen.
