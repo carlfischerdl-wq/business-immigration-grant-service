@@ -419,12 +419,6 @@ footer .logo .wm .l2 { color: var(--blau-3); }
 .map .zoom { position: absolute; top: 14px; right: 14px; z-index: 5; display: flex; gap: 2px; padding: 3px; background: rgba(255,255,255,.95); border: 1px solid var(--line); border-radius: var(--r-pill); box-shadow: var(--shadow-sm); }
 .map .zoom button { border: 0; background: none; font: 700 .78rem/1 var(--font-display); color: var(--ink-light); padding: 8px 14px; border-radius: var(--r-pill); cursor: pointer; }
 .map .zoom button.on { background: var(--brand); color: #fff; }
-.map .hint { position: absolute; left: 14px; bottom: 12px; z-index: 5; font: 600 .74rem/1 var(--font-display); color: var(--ink-light); background: rgba(255,255,255,.9); padding: 7px 11px; border-radius: var(--r-pill); box-shadow: var(--shadow-sm); pointer-events: none; }
-.map.touch .hint { display: none; }
-.map .more { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); z-index: 5; display: flex; align-items: center; gap: 7px; background: #fff; color: var(--brand-strong); border: 1.5px dashed var(--blau-3); border-radius: var(--r-pill); padding: 7px 13px 7px 11px; font: 700 .76rem/1 var(--font-display); box-shadow: var(--shadow-md); cursor: zoom-out; transition: transform .25s var(--ease), border-color .25s; }
-.map .more:hover { transform: translate(-3px, -50%); border-color: var(--brand); }
-.map .more[hidden] { display: none; }
-.map .more .flags { font-size: .95rem; letter-spacing: 1px; }
 
 /* Ansprechpartner unter der Karte */
 .team .countries { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
@@ -439,13 +433,15 @@ footer .logo .wm .l2 { color: var(--blau-3); }
 }
 @media (max-width: 640px) {
   .map { aspect-ratio: 4 / 3.4; }
-  .map .hint { display: none; }
   .map .zoom { top: 8px; right: 8px; }
   .map .zoom button { padding: 6px 10px; font-size: .68rem; }
-  .map .more { left: 8px; top: auto; bottom: 10px; transform: none; font-size: .64rem; padding: 5px 9px; gap: 5px; }
-  .map .more:hover { transform: none; }
-  .map .more .flags { font-size: .8rem; }
   .map .hq { width: 34px; }
   .team .countries { grid-template-columns: 1fr; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .map svg.land { transition: none; } }
+
+/* ---------- Logo im innolabor-Stil: Treppe + schräger Name ---------- */
+.logo svg.lg { width: auto; height: 62px; flex-shrink: 0; overflow: visible; }
+.logo svg.lg text { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 600; fill: currentColor; }
+footer .logo svg.lg { height: 96px; }
+@media (max-width: 640px) { .logo svg.lg { height: 52px; } }

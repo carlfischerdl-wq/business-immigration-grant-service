@@ -28,7 +28,7 @@
   const EU_BOX = boxOf([[-10, 50], [-6, 36], [30, 36], [32, 52], [24, 69], [5, 62]]);
   const WORLD_BOX = [0, 0, GEO.W, GEO.H];
 
-  let el, stage, land, arcs, marks, more, cfg = null;
+  let el, land, arcs, marks, cfg = null;
   let view = null;           // { cx, cy, k } – Mitte in Kartenkoordinaten, k = Zoom relativ zur Weltansicht
   let size = { w: 0, h: 0 }, sWorld = 1, kEurope = 4;
   let anim = 0;
@@ -72,7 +72,6 @@
       b.classList.toggle("on", on);
       b.setAttribute("aria-pressed", on);
     }
-    more.hidden = !europeView;
 
     const [hx, hy] = toScreen(HQ);
     for (const m of marks.children) {
@@ -181,11 +180,9 @@
   window.TeamMap = {
     init(root) {
       el = root;
-      stage = el.querySelector(".stage");
       land = el.querySelector("#land");
       arcs = el.querySelector("#arcs");
       marks = el.querySelector("#marks");
-      more = el.querySelector("#toWorld");
       el.classList.toggle("touch", touchOnly);
       loadLand().catch(() => {});
       // Start: Europa (sobald die Karte eine Größe hat)
@@ -203,7 +200,6 @@
         const b = e.target.closest("[data-view]");
         if (b) (b.dataset.view === "eu" ? showEurope : showWorld)();
       });
-      more.addEventListener("click", showWorld);
     },
     // Marker neu aufbauen (bei Land-/Sprachwechsel)
     update(c) {

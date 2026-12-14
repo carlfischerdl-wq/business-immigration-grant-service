@@ -103,7 +103,6 @@ function render() {
   // Team-Karte (assets/map.js)
   const face = (c) => C[c].photo ? `<img src="${C[c].photo}" alt="" width="48" height="48">` : `<span>${initials(C[c].contact)}</span>`;
   window.TeamMap.update({ T, C, country, face });
-  $("#moreFlags").textContent = Object.keys(C).filter((c) => !inEurope(c)).map((c) => C[c].flag).join(" ");
 
   // Länderliste neben der Karte
   $("#countries").innerHTML = Object.keys(C).map((c) => `
