@@ -527,3 +527,5 @@ footer .logo svg.lg { height: 140px; }
   .mbar-call svg { width: 20px; height: 20px; fill: none; stroke: var(--brand); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 }
 @media (prefers-reduced-motion: reduce) { .mbar { transition: none; } }
+/* Logo: nur „BIGS" über der Treppe */
+.logo svg.lg text { font-weight: 700; letter-spacing: .02em; }
