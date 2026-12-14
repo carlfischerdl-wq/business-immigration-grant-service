@@ -542,3 +542,6 @@ footer .logo svg.lg .c4 { fill: #3893CB; }
 .header .logo svg.lg { height: calc(46px - 12px * var(--p)); }
 footer .logo svg.lg { height: 60px; }
 @media (max-width: 640px) { .header .logo svg.lg { height: calc(38px - 10px * var(--p)); } }
+/* Logo: G als Weltkugel */
+.logo svg.lg .gl { stroke: #006FB7; }
+footer .logo svg.lg .gl { stroke: #79B5DC; }
