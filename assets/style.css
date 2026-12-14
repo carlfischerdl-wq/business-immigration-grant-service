@@ -529,3 +529,12 @@ footer .logo svg.lg { height: 140px; }
 @media (prefers-reduced-motion: reduce) { .mbar { transition: none; } }
 /* Logo: nur „BIGS" über der Treppe */
 .logo svg.lg text { font-weight: 700; letter-spacing: .02em; }
+/* BIGS: Farbwechsel pro Buchstabe in den Treppen-Blautönen */
+.logo svg.lg .c1 { fill: #79B5DC; }
+.logo svg.lg .c2 { fill: #3893CB; }
+.logo svg.lg .c3 { fill: #006FB7; }
+.logo svg.lg .c4 { fill: #004F84; }
+footer .logo svg.lg .c1 { fill: #E1EDF7; }
+footer .logo svg.lg .c2 { fill: #B3CFE6; }
+footer .logo svg.lg .c3 { fill: #79B5DC; }
+footer .logo svg.lg .c4 { fill: #3893CB; }
