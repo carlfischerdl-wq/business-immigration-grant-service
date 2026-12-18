@@ -22,8 +22,8 @@ window.COUNTRY_COPY = {
     sv: {
       hero_h1a: "Svensk innovation.",
       hero_h1b: "Finansierad i Tyskland.",
-      hero_sub: "Tyskland är Sveriges största handelspartner – och Europas största marknad för den teknik- och industrikompetens som svenska företag är kända för. För forskning och utveckling finns bland annat ett skatteavdrag för FoU (Forschungszulage) och federala innovationsprogram, för nya etableringar dessutom investeringsbidrag.",
-      greet: "Hej! Svenska företag är vana vid snabba, digitala myndigheter. I Tyskland kräver stöd mer formalia – och framför allt rätt timing: ansökan ska vara inne innan projektet startar. Det är precis det jag tar hand om – på svenska med dig och på tyska med myndigheterna.",
+      hero_sub: "Tyskland är Sveriges största handelspartner – och Europas största marknad för den teknik och de industriprodukter som svenska företag är kända för. För forskning och utveckling finns bland annat forskningsavdraget (Forschungszulage) och federala innovationsprogram. För nya etableringar finns dessutom investeringsbidrag.",
+      greet: "Hej! Svenska företag är vana vid snabba, digitala myndigheter. I Tyskland kräver stödansökningar fler formaliteter – och framför allt rätt timing: ansökan ska vara inne innan projektet startar. Det är precis det jag tar hand om – på svenska med dig och på tyska med myndigheterna.",
     },
     en: {
       hero_h1a: "Swedish innovation.",
@@ -37,8 +37,8 @@ window.COUNTRY_COPY = {
     bg: {
       hero_h1a: "Познавате еврофондовете.",
       hero_h1b: "В Германия правилата са други.",
-      hero_sub: "Германия е най-големият търговски партньор на България, а в Германия живеят и работят много българи. Тук финансирането не идва само от оперативни програми: федерални и провинциални субсидии, преференциални кредити на KfW и данъчна премия за научни изследвания се комбинират – ако се подадат в правилния ред.",
-      greet: "Здравейте! Ако вече сте работили с еврофондове, имате предимство – но в Германия програмите се комбинират по различен начин, а сроковете са строги. Говоря с Вас на български, а с германските институции на немски – и Ви превеждам не само езика, а и системата.",
+      hero_sub: "Германия е най-големият търговски партньор на България и страна, в която живеят и работят много българи. Тук финансирането не идва само от оперативни програми: федерални и провинциални субсидии, преференциални кредити на KfW и данъчна субсидия за научни изследвания се комбинират – стига да се кандидатства в правилния ред.",
+      greet: "Здравейте! Ако вече сте работили с еврофондове, имате предимство – но в Германия програмите се комбинират по различен начин, а сроковете са строги. Говоря с Вас на български, а с германските институции на немски – и Ви обяснявам не само езика, но и системата.",
     },
     en: {
       hero_h1a: "You know EU funds.",

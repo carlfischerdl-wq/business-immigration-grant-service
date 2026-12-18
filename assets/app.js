@@ -70,6 +70,19 @@ function render() {
     if (HTML_KEYS.has(k)) el.innerHTML = v; else el.textContent = v;
   }
   for (const el of $$("[data-i-aria]")) el.setAttribute("aria-label", T[el.dataset.iAria]);
+  // Meta-Beschreibung in der Seitensprache (für Suchmaschinen)
+  const md = document.querySelector('meta[name="description"]');
+  if (md && T.meta_desc) md.content = T.meta_desc;
+  // „KfW" bleibt auch in Großbuchstaben-Labels korrekt geschrieben
+  for (const el of $$(".tag, .eyebrow")) {
+    const t = el.textContent;
+    if (!t.includes("KfW")) continue;
+    el.textContent = "";
+    t.split("KfW").forEach((part, i) => {
+      if (i) { const k = document.createElement("span"); k.className = "nc"; k.textContent = "KfW"; el.append(k); }
+      el.append(part);
+    });
+  }
 
   // Länderabhängige Inhalte
   const tel = CONFIG.phone.replace("(0)", "").replace(/[^\d+]/g, "");

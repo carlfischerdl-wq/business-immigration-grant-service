@@ -545,3 +545,5 @@ footer .logo svg.lg { height: 60px; }
 /* Logo: G als Weltkugel */
 .logo svg.lg .gl { stroke: #006FB7; }
 footer .logo svg.lg .gl { stroke: #79B5DC; }
+/* Eigennamen wie „KfW" nicht in Großbuchstaben umwandeln */
+.nc { text-transform: none; }
