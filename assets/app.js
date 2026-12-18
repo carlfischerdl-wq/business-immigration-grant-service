@@ -70,6 +70,7 @@ function render() {
     if (HTML_KEYS.has(k)) el.innerHTML = v; else el.textContent = v;
   }
   for (const el of $$("[data-i-aria]")) el.setAttribute("aria-label", T[el.dataset.iAria]);
+  for (const el of $$("[data-href]")) if (T[el.dataset.href]) el.href = T[el.dataset.href];
   // Meta-Beschreibung in der Seitensprache (für Suchmaschinen)
   const md = document.querySelector('meta[name="description"]');
   if (md && T.meta_desc) md.content = T.meta_desc;
