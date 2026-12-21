@@ -547,3 +547,7 @@ footer .logo svg.lg { height: 60px; }
 footer .logo svg.lg .gl { stroke: #79B5DC; }
 /* Eigennamen wie „KfW" nicht in Großbuchstaben umwandeln */
 .nc { text-transform: none; }
+/* Kontaktformular: Status beim Senden */
+.form .msg-err a { color: inherit; font-weight: 600; }
+.form button[disabled] { opacity: .65; cursor: progress; }
+.done:focus { outline: none; }

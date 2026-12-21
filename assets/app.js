@@ -5,9 +5,8 @@ const CONFIG = {
   phone: "+49 (0)30 311 69 06 60",
   email: "info@innolabor.de",
   address: "Thaerstraße 27a · 10249 Berlin",
-  // Formular-Ziel (z. B. Formspree: "https://formspree.io/f/xxxxxxx").
-  // Leer = Formular öffnet das E-Mail-Programm mit der fertigen Nachricht.
-  formEndpoint: "",
+  // Versand-Skript des Kontaktformulars (Ordner kontakt/, braucht PHP).
+  formEndpoint: "kontakt/senden.php",
 };
 
 const C = window.COUNTRIES;
@@ -219,54 +218,118 @@ if ("IntersectionObserver" in window) {
 }
 
 // ---------- Kontaktformular ----------
+// GitHub Pages und lokale Dateien können kein PHP: dort öffnet sich weiter das Mail-Programm.
+const viaMailApp = location.protocol === "file:" || location.hostname.endsWith("github.io");
+
+// Unsichtbares Captcha: Der Browser löst eine kleine Rechenaufgabe vom Server.
+// Startet, sobald jemand ins Formular klickt, und ist meist vor dem Absenden fertig.
+const captcha = {
+  job: null, at: 0,
+  start() {
+    if (!this.job || Date.now() - this.at > 60 * 60e3) {
+      this.at = Date.now();
+      this.job = this.solve();
+      this.job.catch(() => {}); // Fehler zeigt sich erst beim Absenden
+    }
+    return this.job;
+  },
+  reset() { this.job = null; },
+  async solve() {
+    const r = await fetch(CONFIG.formEndpoint, { cache: "no-store" });
+    const c = await r.json();
+    if (!r.ok || !c.ok) throw new Error(c.code || r.status);
+    const got = Date.now();
+    const enc = new TextEncoder();
+    const hex = (buf) => [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join("");
+    for (let from = 0; from <= c.max; from += 500) {
+      const nums = Array.from({ length: Math.min(500, c.max - from + 1) }, (_, i) => from + i);
+      const sums = await Promise.all(nums.map((n) => crypto.subtle.digest("SHA-256", enc.encode(`${c.salt}:${n}`))));
+      const hit = sums.findIndex((x) => hex(x) === c.challenge);
+      if (hit >= 0) return { pow: { salt: c.salt, challenge: c.challenge, signature: c.signature, number: from + hit }, ready: got + (c.wait + 1) * 1000 };
+    }
+    throw new Error("captcha");
+  },
+};
+
+async function sendForm(data) {
+  for (let attempt = 1; ; attempt++) {
+    const { pow, ready } = await captcha.start();
+    // Der Server lehnt zu schnelle Absender ab, notfalls kurz warten
+    if (ready > Date.now()) await new Promise((res) => setTimeout(res, ready - Date.now()));
+    captcha.reset(); // jede Aufgabe gilt nur einmal
+    const r = await fetch(CONFIG.formEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...data, pow }),
+    });
+    const res = await r.json();
+    if (r.ok && res.ok === true) return;
+    if (res.code === "captcha" && attempt === 1) continue; // z. B. abgelaufen: einmal neu versuchen
+    throw new Error(res.code || r.status);
+  }
+}
+
+if (!viaMailApp) $("#form").addEventListener("focusin", () => captcha.start());
+
+let sending = false;
 $("#form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const T = I[lang];
+  if (sending) return;
   const f = e.target;
   const err = $("#formErr");
+  err.hidden = true;
   let ok = true;
   for (const el of $$("input[required], textarea[required]", f)) {
     const bad = el.type === "checkbox" ? !el.checked : el.type === "email" ? !/^\S+@\S+\.\S+$/.test(el.value.trim()) : !el.value.trim();
     (el.type === "checkbox" ? $("#privacyRow") : el.closest(".field")).classList.toggle("bad", bad);
     if (bad) ok = false;
   }
-  if (!ok) { err.textContent = T.err_req; err.hidden = false; return; }
-  if (f.website.value) return; // Spam-Schutz (verstecktes Feld)
+  if (!ok) { err.textContent = I[lang].err_req; err.hidden = false; return; }
 
-  const label = (sel) => sel.value ? sel.options[sel.selectedIndex].text : "–";
+  // Auswahlfelder immer auf Deutsch übermitteln, egal in welcher Sprache die Seite steht
+  const D = I.de;
+  const pick = (sel, list) => sel.value ? list[+sel.value.slice(1)] : "";
   const data = {
-    Name: `${f.firstName.value.trim()} ${f.lastName.value.trim()}`,
-    Email: f.email.value.trim(),
-    Phone: f.phone.value.trim() || "–",
-    Company: f.company.value.trim() || "–",
-    Country: label(f.country),
-    Topic: label(f.topic),
-    Volume: label(f.volume),
-    Site: `${country.toUpperCase()} / ${lang.toUpperCase()}`,
-    Message: f.message.value.trim(),
+    firstName: f.firstName.value.trim(),
+    lastName: f.lastName.value.trim(),
+    email: f.email.value.trim(),
+    phone: f.phone.value.trim(),
+    company: f.company.value.trim(),
+    country: f.country.value === "other" ? D.other_country : D.names[f.country.value] || "",
+    topic: pick(f.topic, D.topics),
+    volume: pick(f.volume, D.volumes),
+    site: `${country.toUpperCase()} / ${lang.toUpperCase()}`,
+    message: f.message.value.trim(),
+    privacy: f.privacy.checked,
+    website: f.website.value,
   };
 
-  const btn = $("button[type=submit]", f);
-  btn.disabled = true;
+  if (viaMailApp) {
+    const rows = { Name: `${data.firstName} ${data.lastName}`, "E-Mail": data.email, Telefon: data.phone, Firma: data.company, Land: data.country, Thema: data.topic, Investition: data.volume, Seite: data.site, Nachricht: data.message };
+    const body = Object.entries(rows).map(([k, v]) => `${k}: ${v || "–"}`).join("\n");
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(`BIGS-Anfrage (${data.site}): ${rows.Name}`)}&body=${encodeURIComponent(body)}`;
+    return;
+  }
+
+  const btn = $("button[type=submit]", f), label = $("[data-i=f_submit]", btn);
+  sending = btn.disabled = true;
+  label.textContent = I[lang].f_sending;
   try {
-    if (CONFIG.formEndpoint) {
-      const r = await fetch(CONFIG.formEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...data, _replyto: data.Email, _subject: `Anfrage ${data.Site}: ${data.Name}` }),
-      });
-      if (!r.ok) throw new Error(r.status);
-    } else {
-      const body = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join("\n");
-      location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(`Anfrage ${data.Site}: ${data.Name}`)}&body=${encodeURIComponent(body)}`;
-    }
+    await sendForm(data);
     $("#formBody").hidden = true;
     $("#formDone").hidden = false;
-  } catch {
-    err.textContent = T.err_send;
+    $("#formDone").focus();
+  } catch (ex) {
+    // Eingaben bleiben stehen, dazu die E-Mail-Adresse als Ausweg
+    captcha.reset();
+    const mail = document.createElement("a");
+    mail.href = "mailto:" + CONFIG.email;
+    mail.textContent = CONFIG.email;
+    err.replaceChildren((ex.message === "limit" ? I[lang].err_limit : I[lang].err_send) + " ", mail);
     err.hidden = false;
   } finally {
-    btn.disabled = false;
+    sending = btn.disabled = false;
+    label.textContent = I[lang].f_submit;
   }
 });
 $("#form").addEventListener("input", (e) => {
