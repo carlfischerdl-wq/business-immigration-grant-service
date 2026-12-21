@@ -28,8 +28,8 @@ In `index.html` die Versionsnummer `?v=…` an den Dateien erhöhen (z. B. Datum
 
 ## Kontaktformular
 - `kontakt/senden.php` prüft die Anfrage und schickt sie per E-Mail. Braucht PHP ab 7.4 und HTTPS, keine weiteren Pakete.
-- Einrichten: `kontakt/config.example.php` als `kontakt/config.php` auf dem Server speichern und die SMTP-Daten eintragen.
-  `config.php` enthält ein Passwort und steht deshalb in `.gitignore`.
+- Einstellungen: `kontakt/config.php`. Standard ist der Versand durch den Webserver ohne Passwort, Absender `formular@<Domain>`.
+  Falls dort doch SMTP-Zugangsdaten stehen: nur auf dem Server eintragen, nie committen.
 - Spamschutz: unsichtbare Rechenaufgabe (Eigenbau, kein externer Dienst, keine Cookies), Mindestzeit, verstecktes Feld,
   höchstens 10 Anfragen je Anschluss und Stunde. Werte stehen oben in `senden.php`.
 - Steht der Server hinter einem Proxy oder CDN, sehen alle Besucher wie ein Anschluss aus. Dann muss die Grenze angepasst werden.

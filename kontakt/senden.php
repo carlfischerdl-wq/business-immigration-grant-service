@@ -1,7 +1,7 @@
 <?php
 // ============================================================
 // Kontaktformular: prüft die Anfrage und verschickt sie per E-Mail.
-// Einstellungen stehen in config.php (Vorlage: config.example.php).
+// Einstellungen stehen in config.php.
 // Benötigt PHP 7.4 oder neuer, keine weiteren Pakete.
 //
 // GET  senden.php  -> Rechenaufgabe (unsichtbares Captcha)
