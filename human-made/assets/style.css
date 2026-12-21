@@ -1,0 +1,210 @@
+/* ============================================================
+   „Human made": Kugelschreiber-Blau, Apricot und eine Schrift
+   mit Federzug. Handzeichen, als hätte jemand mitgelesen.
+   ============================================================ */
+:root {
+  --stift: #2742B8;         /* Kugelschreiber: Handzeichen, Knöpfe, Links */
+  --stift-dunkel: #1B2F8C;
+  --warm: #F3B58A;          /* warmer Akzent, sparsam */
+  --warm-hell: #FBEBDF;
+  --warm-text: #8A3F14;
+  --ink: #171B3A;
+  --text: #34385A;
+  --leise: #5C6080;
+  --hell: #F4F4FA;
+  --linie: #DFE0EC;
+  --r: 10px;
+  --display: "Alegreya Sans", "Gill Sans", "Segoe UI", sans-serif;
+  --sans: "Alegreya Sans", "Gill Sans", "Segoe UI", sans-serif;
+  --kopf: 76px;
+  --rand: max(24px, calc((100vw - 1180px) / 2));
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--text); font: 19px/1.5 var(--sans); font-feature-settings: "lnum"; }
+img, svg { display: block; }
+a { color: var(--stift); }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; color: var(--ink); margin: 0; letter-spacing: -.012em; font-feature-settings: "lnum"; text-wrap: balance; }
+h2 { font-size: clamp(2.2rem, 4.2vw, 3.4rem); line-height: 1.06; }
+h3 { font-size: 1.45rem; line-height: 1.2; }
+p { margin: 0; }
+b { font-weight: 700; color: var(--ink); }
+:focus-visible { outline: 3px solid var(--warm); outline-offset: 3px; border-radius: 6px; }
+section { padding: clamp(72px, 9vw, 120px) 0; scroll-margin-top: var(--kopf); }
+.wrap { padding-inline: var(--rand); }
+.hell { background: var(--hell); }
+.titel { max-width: 660px; margin-bottom: clamp(32px, 4vw, 52px); }
+.titel p { margin-top: 16px; font-size: 1.3rem; line-height: 1.4; color: var(--leise); }
+.ganz { white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sprung { position: absolute; left: -999px; top: 8px; z-index: 99; background: #fff; padding: 10px 16px; }
+.sprung:focus { left: 12px; }
+
+
+/* Knöpfe */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 26px; border-radius: 8px; font: 700 1.15rem/1.25 var(--sans); text-align: center; text-decoration: none; color: #fff; transition: background .2s; }
+.btn-blau { background: var(--stift); }
+.btn-blau:hover { background: var(--stift-dunkel); }
+.btn-dunkel { background: var(--ink); }
+.btn-dunkel:hover { background: #2B3060; }
+
+/* Kopfzeile */
+.kopf { position: sticky; top: 0; z-index: 20; background: #fff; }
+.kopf .wrap { height: var(--kopf); display: flex; align-items: center; gap: 28px; }
+.marke { font: 800 1.75rem/1 var(--display); letter-spacing: -.01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.kopf .marke { margin-right: auto; padding-left: 10px; }
+.kreis { position: relative; display: inline-block; margin-right: .46em; }
+.kreis svg { position: absolute; left: -.42em; right: -.42em; top: -.34em; width: calc(100% + .84em); height: 1.74em; overflow: visible; }
+.kreis path { fill: none; stroke: var(--stift); stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.nav { display: flex; gap: 26px; }
+.nav a { color: var(--ink); text-decoration: none; font-size: 1.05rem; font-weight: 500; padding: 10px 0; }
+.nav a:hover { color: var(--stift); }
+.kopf .btn { min-height: 44px; padding: 10px 20px; font-size: 1.05rem; }
+.menue { display: none; }
+
+/* Bildflächen */
+.flaeche, .bild { position: relative; overflow: hidden; background: var(--hell); }
+.initialen { position: absolute; inset: 0; display: grid; place-items: center; background: var(--warm-hell); color: var(--warm-text); font: 800 4.4rem/1 var(--display); }
+.flaeche > img, .bild > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 44vw); padding: 0; min-height: min(780px, calc(100svh - var(--kopf))); }
+.hero-text { padding: 56px clamp(32px, 5vw, 80px) 64px var(--rand); align-self: center; }
+h1 { font-size: clamp(2.35rem, 4.3vw, 4.1rem); line-height: 1.12; font-weight: 800; }
+.strich { position: relative; white-space: nowrap; }
+.strich svg { position: absolute; left: -3%; bottom: .02em; width: 106%; height: .2em; overflow: visible; }
+.strich path, .unterschrift path { fill: none; stroke: var(--stift); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: schreiben 1.5s cubic-bezier(.45, 0, .4, 1) .5s backwards; }
+.strich path { vector-effect: non-scaling-stroke; stroke-dasharray: none; animation: none; }
+.unterschrift path.zwei { stroke-width: 2.4; animation-duration: .4s; animation-delay: 2s; }
+@keyframes schreiben { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.absender { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; margin: 36px 0 30px; }
+.absender p { font-size: 1.25rem; line-height: 1.5; }
+.unterschrift svg { width: 210px; height: auto; transform: rotate(-3deg); }
+.worum { max-width: 32em; margin-bottom: 28px; color: var(--leise); }
+.hero-bild { position: relative; background: var(--warm); display: grid; place-items: center; padding: 48px 40px; }
+.hero-foto { width: min(100%, 470px); aspect-ratio: 5 / 6; border-radius: var(--r); }
+.badge { position: absolute; left: 0; bottom: 84px; display: flex; align-items: center; gap: 10px; padding: 12px 22px 12px 18px; background: #fff; color: var(--ink); font-weight: 700; font-size: 1.08rem; line-height: 1.3; border-radius: 0 8px 8px 0; }
+.badge svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--stift); stroke-width: 3.4; stroke-linecap: round; }
+
+/* Team */
+.teamliste { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.person, .anruf { border: 1px solid var(--linie); border-radius: var(--r); padding: 18px; background: #fff; }
+.person { display: flex; flex-direction: column; gap: 16px; }
+.bild { aspect-ratio: 1; border-radius: 6px; }
+.name p { color: var(--leise); margin-top: 3px; line-height: 1.3; }
+dl { margin: 0; line-height: 1.3; }
+dt { font-size: 1rem; color: var(--leise); }
+dd { margin: 0; color: var(--ink); }
+.person dd + dt { margin-top: 11px; }
+.direkt { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--linie); display: grid; font-size: 1.08rem; line-height: 1.25; }
+.direkt > * { display: flex; align-items: center; gap: 12px; min-height: 40px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.direkt > a:hover { color: var(--stift); }
+.anruf { background: var(--warm); border-color: var(--warm); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.anruf h3 { font-size: 2.2rem; line-height: 1.08; }
+.anruf p { margin: 8px 0 14px; color: var(--ink); }
+.anruf .gross { color: var(--ink); font-size: 1.3rem; white-space: nowrap; }
+.ico { flex: none; width: 21px; height: 21px; fill: none; stroke: var(--stift); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Belege */
+.zahlen { list-style: none; margin: 0 0 clamp(40px, 5vw, 64px); padding: 0; display: flex; flex-wrap: wrap; gap: 24px clamp(40px, 7vw, 100px); font-size: 1.3rem; color: var(--leise); }
+.zahlen b { display: block; font: 800 clamp(2.7rem, 5.4vw, 4.4rem)/1 var(--display); font-feature-settings: "lnum"; letter-spacing: -.02em; color: var(--stift); white-space: nowrap; }
+.referenzliste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.referenz { background: #fff; border-radius: var(--r); overflow: hidden; border: 1px solid var(--linie); display: flex; flex-direction: column; }
+.logo-feld { height: 170px; display: grid; place-items: center; background: #fff; border-bottom: 1px solid var(--linie); }
+.logo-feld img { max-width: 62%; max-height: 110px; }
+.referenz .text { padding: 26px; display: flex; flex-direction: column; flex: 1; }
+.referenz p { margin: 10px 0 24px; }
+.fakten { list-style: none; margin: auto 0 0; padding: 20px; border-radius: 6px; background: var(--hell); display: grid; gap: 18px; line-height: 1.3; }
+.fakten b { display: block; margin-bottom: 3px; font: 800 1.6rem/1.1 var(--display); font-feature-settings: "lnum"; color: var(--stift); }
+.fakten small { display: block; margin-top: 3px; font-size: 1rem; color: var(--leise); }
+
+/* Leitsätze */
+.leitsaetze { list-style: none; margin: 0; padding: 0; }
+.leitsaetze li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px clamp(32px, 6vw, 88px); align-items: baseline; padding: 26px 0; border-top: 1px solid var(--linie); }
+.leitsaetze li:last-child { border-bottom: 1px solid var(--linie); }
+.leitsaetze h3 { font-size: clamp(1.6rem, 2.7vw, 2.2rem); line-height: 1.12; }
+.leitsaetze p { font-size: 1.2rem; line-height: 1.4; }
+
+/* Ehrlich gesagt */
+.warm { background: var(--warm-hell); }
+.warm .titel p { color: var(--text); }
+.zweispaltig { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(40px, 7vw, 100px); }
+.stift { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 18px; }
+.stift li { display: flex; gap: 16px; font-size: 1.25rem; line-height: 1.35; }
+.stift svg { flex: none; width: 28px; height: 28px; fill: none; stroke: var(--stift); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.kreuze svg { stroke: var(--warm-text); }
+
+/* Büro */
+.galerie { display: grid; grid-template-columns: 1.62fr 1fr; grid-template-rows: 1fr 1fr; gap: 24px; }
+.galerie figure { margin: 0; display: flex; flex-direction: column; }
+.galerie figure:first-child { grid-row: 1 / 3; }
+.galerie .flaeche { flex: 1; min-height: 230px; border-radius: var(--r); }
+.galerie img { object-position: 50% 78%; }
+figcaption { margin-top: 10px; color: var(--ink); font-weight: 500; }
+
+/* Kontakt */
+.kontakt { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px clamp(40px, 6vw, 88px); align-items: center; }
+.ansprech { display: flex; gap: 28px; align-items: center; margin-top: 36px; }
+.ansprech .flaeche { flex: none; width: 190px; height: 230px; border-radius: var(--r); }
+.gross { display: flex; align-items: center; min-height: 44px; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+.ansprech p { margin-bottom: 14px; }
+.gross:hover { text-decoration: underline; }
+.kalender { background: #fff; border: 1px solid var(--linie); border-radius: var(--r); padding: clamp(24px, 3vw, 40px); }
+.kalender h3 { font-size: 1.9rem; }
+.kalender p { margin: 14px 0 26px; font-size: 1.25rem; line-height: 1.4; }
+
+/* Fuß */
+footer { background: var(--ink); color: #C9D0DC; padding: 48px 0; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 48px; }
+footer a, footer .marke { color: #fff; }
+footer .marke { padding-left: 10px; margin-bottom: 22px; }
+footer .kreis path { stroke: var(--warm); }
+.recht { display: flex; gap: 24px; }
+.klein { margin-left: auto; }
+
+/* ---------- Kleinere Bildschirme ---------- */
+@media (max-width: 1080px) {
+  .teamliste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .menue { display: grid; gap: 7px; place-content: center; width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; cursor: pointer; }
+  .menue i { width: 24px; height: 2px; background: var(--ink); transition: transform .2s; }
+  .menue[aria-expanded="true"] i:first-child { transform: translateY(4.5px) rotate(45deg); }
+  .menue[aria-expanded="true"] i:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+  .kopf .wrap { gap: 14px; }
+  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: #fff; padding: 8px 24px 20px; border-top: 1px solid var(--linie); box-shadow: 0 20px 30px rgba(14, 22, 40, .1); }
+  .nav.auf { display: flex; }
+  .nav a { padding: 12px 0; font-size: 1.15rem; }
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero-bild { order: -1; padding: 24px 24px 0; }
+  .hero-foto { width: min(100%, 340px); aspect-ratio: 1; border-radius: var(--r) var(--r) 0 0; }
+  .hero-text { padding: 36px 24px 64px; }
+  .badge { bottom: 20px; }
+  .referenzliste, .zweispaltig, .kontakt { grid-template-columns: minmax(0, 1fr); }
+  .leitsaetze li { grid-template-columns: minmax(0, 1fr); padding: 22px 0; }
+}
+@media (max-width: 480px) { .kopf .btn { display: none; } }
+@media (max-width: 620px) {
+  .teamliste, .galerie { grid-template-columns: minmax(0, 1fr); }
+  .galerie { grid-template-rows: none; }
+  .galerie figure:first-child { grid-row: auto; }
+  .zahlen { flex-direction: column; }
+  .person { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 16px; }
+  .person .initialen { font-size: 2.4rem; }
+  .person dl, .direkt { grid-column: 1 / -1; }
+  .logo-feld { height: 130px; }
+  .btn-blau { width: 100%; }
+  .ansprech { align-items: flex-start; gap: 20px; }
+  .ansprech .flaeche { width: 116px; height: 150px; }
+  .gross { font-size: 1.2rem; }
+  .kalender { padding: 22px; }
+  .klein { margin-left: 0; }
+}
+@media (max-width: 360px) {
+  .ansprech { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .unterschrift path { animation: none; }
+}
