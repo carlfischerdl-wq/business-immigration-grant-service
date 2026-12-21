@@ -20,7 +20,7 @@ $("#teamliste").insertAdjacentHTML("afterbegin", D.team.map((p) => `
     <div class="bild">${foto(p.foto, p.name)}</div>
     <div class="name"><h3>${esc(p.name)}</h3><p>${esc(p.rolle)}</p></div>
     <dl>
-      ${zeile("Spricht", p.sprachen)}
+      ${zeile("Spricht auch", p.sprachen)}
       ${zeile("Erfahren in", p.erfahrung)}
       ${zeile("Förderprogramme", p.programme)}
       ${zeile("Im Team seit", p.seit)}
