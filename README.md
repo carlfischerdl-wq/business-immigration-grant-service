@@ -8,7 +8,7 @@ ein Ansprechpartner für staatliche Förderung in Deutschland.
 - Link direkt auf ein Land/eine Sprache: `?land=pl&lang=pl`, `?land=se&lang=en`, `?land=us&lang=de`, `?land=ca`, `?land=au`, `?land=nz` …
 
 ## Anpassen
-- **Kontaktdaten & Formular-Ziel:** oben in `assets/app.js` (`CONFIG`).
+- **Kontaktdaten:** oben in `assets/app.js` (`CONFIG`).
 - **Texte:** `assets/i18n.js` (eine Sektion pro Sprache).
 - **Design:** `assets/style.css` (Farben/Schriften oben als Variablen).
 
@@ -26,11 +26,5 @@ ein Ansprechpartner für staatliche Förderung in Deutschland.
 ## Nach Änderungen
 In `index.html` die Versionsnummer `?v=…` an den Dateien erhöhen (z. B. Datum + Uhrzeit), damit Browser keine alten Dateien aus dem Zwischenspeicher mischen.
 
-## Kontaktformular
-- `kontakt/senden.php` prüft die Anfrage und schickt sie per E-Mail. Braucht PHP ab 7.4 und HTTPS, keine weiteren Pakete.
-- Einstellungen: `kontakt/config.php`. Standard ist der Versand durch den Webserver ohne Passwort, Absender `formular@<Domain>`.
-  Falls dort doch SMTP-Zugangsdaten stehen: nur auf dem Server eintragen, nie committen.
-- Spamschutz: unsichtbare Rechenaufgabe (Eigenbau, kein externer Dienst, keine Cookies), Mindestzeit, verstecktes Feld,
-  höchstens 10 Anfragen je Anschluss und Stunde. Werte stehen oben in `senden.php`.
-- Steht der Server hinter einem Proxy oder CDN, sehen alle Besucher wie ein Anschluss aus. Dann muss die Grenze angepasst werden.
-- Auf GitHub Pages läuft kein PHP. Dort öffnet das Formular weiter das E-Mail-Programm.
+## Kontakt
+Kein eigenes Formular: Der Button im Kontaktbereich führt auf https://innolabor.de/en/contact (`index.html`).

@@ -158,27 +158,6 @@ section { padding: 104px 0; }
 .way .ico svg { width: 22px; height: 22px; }
 .way small { display: block; font: 700 .74rem/1 var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--text-subtle); margin-bottom: 6px; }
 .way b { font: 700 1rem/1.2 var(--font-display); }
-.form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-lg); padding: 38px; }
-.form h3 { font-size: 1.5rem; margin-bottom: 24px; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
-.field { margin-bottom: 18px; }
-.field label { display: block; font: 700 .86rem/1.2 var(--font-display); color: var(--ink-light); margin-bottom: 8px; }
-.field label .req { color: var(--brand); }
-.field input, .field select, .field textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--surface-alt); border: 1.5px solid var(--line); border-radius: var(--r-md); padding: 13px 15px; transition: border-color .2s, background .2s, box-shadow .2s; }
-.field select { appearance: none; -webkit-appearance: none; background: var(--surface-alt) no-repeat right 16px center / 11px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230E1628' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); padding-right: 40px; }
-.field textarea { min-height: 140px; resize: vertical; }
-.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--brand); background: #fff; box-shadow: 0 0 0 4px var(--brand-a08); }
-.field.bad input, .field.bad textarea { border-color: var(--err); }
-.check { display: flex; gap: 12px; align-items: flex-start; font-size: .9rem; color: var(--text-muted); margin: 6px 0 24px; cursor: pointer; }
-.check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--brand); flex-shrink: 0; }
-.check.bad { color: var(--err); }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.form .btn { width: 100%; justify-content: center; padding: 16px; font-size: 1rem; }
-.form .note { font-size: .82rem; color: var(--text-subtle); text-align: center; margin: 14px 0 0; }
-.form .msg-err { color: var(--err); font-size: .92rem; margin: 0 0 14px; }
-.done { text-align: center; padding: 40px 10px; }
-.done .ok { width: 68px; height: 68px; border-radius: 50%; background: rgba(0, 168, 120, .12); color: var(--ok); display: grid; place-items: center; font-size: 2rem; margin: 0 auto 20px; }
-.done p { color: var(--text-muted); }
 
 /* Footer */
 footer { background: var(--surface-dark); color: var(--text-on-dark-muted); padding: 72px 0 32px; font-size: .94rem; }
@@ -226,8 +205,6 @@ footer .legal a { display: inline; }
   .grid3, .steps, .highlights { grid-template-columns: 1fr; }
   .highlights > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .countries { grid-template-columns: 1fr 1fr; }
-  .row2 { grid-template-columns: 1fr; }
-  .form { padding: 26px 20px; }
   .contact-card { padding: 22px; }
   footer .cols { grid-template-columns: 1fr; }
 }
@@ -517,7 +494,6 @@ footer .logo svg.lg { height: 140px; }
   .step .foot { padding-top: 10px; font-size: .84rem; }
 
   /* 6) Formular: Namen und Firma/Land nebeneinander */
-  .row2.keep { grid-template-columns: 1fr 1fr; gap: 0 10px; }
 
   /* 1) Kontaktleiste */
   .mbar { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.94); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .3s var(--ease); }
@@ -547,7 +523,8 @@ footer .logo svg.lg { height: 60px; }
 footer .logo svg.lg .gl { stroke: #79B5DC; }
 /* Eigennamen wie „KfW" nicht in Großbuchstaben umwandeln */
 .nc { text-transform: none; }
-/* Kontaktformular: Status beim Senden */
-.form .msg-err a { color: inherit; font-weight: 600; }
-.form button[disabled] { opacity: .65; cursor: progress; }
-.done:focus { outline: none; }
+/* Kontakt: Button zur Kontaktseite */
+.contact-btn { margin-top: 30px; }
+#kontakt .contact-grid { grid-template-columns: 1fr 1fr; align-items: center; }
+#kontakt .ways { margin-top: 0; }
+@media (max-width: 960px) { #kontakt .contact-grid { grid-template-columns: 1fr; } }

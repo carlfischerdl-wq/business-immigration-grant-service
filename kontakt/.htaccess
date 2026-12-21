@@ -1,6 +1,0 @@
-# Zugangsdaten nie ausliefern
-<IfModule mod_authz_core.c>
-  <FilesMatch "^config.*\.php$">
-    Require all denied
-  </FilesMatch>
-</IfModule>
